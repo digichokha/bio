@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: GITHUB_USERNAME/digichokha
+  repo: digichokha/digichokha
   branch: main
 
 publish_mode: simple
