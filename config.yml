@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: digichokha/digichokha
+  repo: digichokha/live
   branch: main
 
 publish_mode: simple
