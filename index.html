@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiChokha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow phone-width column on every screen. Outlined cards with hard offset shadows.
+   Every cover is a 4:5 card (1080x1350) so the same card is the site tile and the IG post. */
+:root{
+  --ink:#15153B;
+  --paper:#ECEEF8;
+  --card:#FFFFFF;
+  --muted:#51517A;
+  --mango:#FFC53D;
+  --coral:#FF6B4F;
+  --teal:#0F9F8C;
+  --lilac:#D6D0FF;
+  --mint:#BDEFDD;
+  --peach:#FFD3C7;
+  --display:'Archivo Black','Arial Black',Impact,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono','DejaVu Sans Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:400 16px/1.55 var(--body);
+  background-color:var(--paper);
+  background-image:radial-gradient(circle,rgba(21,21,59,.14) 1px,transparent 1.3px);
+  background-size:18px 18px;
+  min-height:100vh;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:22px}
+
+/* pills + buttons */
+.pills{display:flex;justify-content:space-between;gap:10px}
+.pill,.btn,.chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);
+  font-weight:700;font-size:13.5px;text-decoration:none;line-height:1.2;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer;
+}
+.pill:hover,.btn:hover,.chip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.pill.on{background:var(--mango)}
+.btn{padding:11px 18px;font-size:14px;font-weight:800}
+.btn.primary{background:var(--mango)}
+.btn.dark{background:var(--ink);color:#fff}
+.is-off{opacity:.5;border-style:dashed;cursor:default;box-shadow:none}
+.is-off:hover{transform:none;box-shadow:none}
+
+/* headings */
+.display{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.sec h2{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.sec a,.sec span{font-size:13px;font-weight:700;color:var(--muted)}
+
+/* home */
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px}
+.mark{width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--mango);display:grid;place-items:center;
+  font-family:var(--display);font-size:30px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--coral)}
+.handle{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-top:6px}
+.hero h1{font-size:40px}
+.hero p{margin:0;color:var(--muted);max-width:34ch;text-wrap:balance}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border:2.5px solid var(--ink);border-radius:18px;background:var(--card);
+  box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+a.row:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.row .ico{width:54px;height:54px;flex:none;border:2.5px solid var(--ink);border-radius:14px;display:grid;place-items:center}
+.row .ico svg{width:34px;height:34px}
+.row .txt{flex:1;min-width:0}
+.row .nm{font-weight:800;font-size:16px;line-height:1.2}
+.row .ln{font-size:13.5px;color:var(--muted);line-height:1.35}
+.tag{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
+.tag.off{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.arrow{font-weight:800;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+
+/* card tiles in the grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.tile{display:flex;flex-direction:column;border:2.5px solid var(--ink);border-radius:16px;background:var(--card);overflow:hidden;
+  box-shadow:4px 4px 0 var(--ink);text-decoration:none;position:relative;transition:transform .12s,box-shadow .12s}
+a.tile:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.tile .cap{padding:10px 11px 12px;font-weight:800;font-size:13px;line-height:1.3;border-top:2.5px solid var(--ink)}
+.tile .badge{display:table;margin-top:8px;background:var(--mango);font-size:10px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;padding:3px 8px;border:2px solid var(--ink);border-radius:999px}
+.tile .play{position:absolute;right:8px;bottom:8px;z-index:2;width:26px;height:26px;border-radius:8px;background:var(--mango);border:2px solid var(--ink);display:grid;place-items:center}
+
+/* THE CARD (4:5, designed at 1080x1350, scales with its container) */
+.card{container-type:inline-size;aspect-ratio:4/5;width:100%;position:relative;overflow:hidden;background:var(--lilac)}
+.card.t-lilac{background:var(--lilac)}
+.card.t-mango{background:var(--mango)}
+.card.t-mint{background:var(--mint)}
+.card.t-peach{background:var(--peach)}
+.card-in{--u:calc(100cqw / 1080);position:absolute;inset:0;padding:calc(64*var(--u)) calc(72*var(--u)) calc(64*var(--u));
+  display:flex;flex-direction:column;gap:calc(28*var(--u))}
+.c-top{display:flex;justify-content:space-between;align-items:center}
+.c-pill{background:var(--card);border:calc(5*var(--u)) solid var(--ink);border-radius:999px;padding:calc(10*var(--u)) calc(26*var(--u));
+  font-weight:800;font-size:calc(26*var(--u));letter-spacing:.1em;line-height:1.2}
+.c-no{font-family:var(--display);font-size:calc(34*var(--u))}
+.c-title{font-family:var(--display);font-weight:400;font-size:calc(var(--ts,96)*var(--u));line-height:1.04;letter-spacing:-.015em;margin:calc(14*var(--u)) 0 0;text-wrap:balance}
+.c-title mark{background:var(--ink);color:var(--card);padding:0 calc(14*var(--u));border-radius:calc(12*var(--u));
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.c-for{font-weight:700;font-size:calc(38*var(--u));line-height:1.3;margin:0;max-width:24em}
+.c-art{flex:1;min-height:0;background:var(--card);border:calc(6*var(--u)) solid var(--ink);border-radius:calc(36*var(--u));
+  box-shadow:calc(12*var(--u)) calc(12*var(--u)) 0 var(--ink);overflow:hidden;display:flex}
+.c-art svg{width:100%;height:100%;display:block}
+.c-foot{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:calc(30*var(--u));letter-spacing:.04em;text-transform:uppercase;
+  padding-top:calc(6*var(--u))}
+.c-arrow{font-family:var(--display);font-size:calc(46*var(--u))}
+body.card-only{background:none}
+body.card-only .wrap{max-width:none;padding:0}
+
+/* guide page */
+.g-cover{width:min(250px,64%);margin:0 auto;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:var(--card)}
+.g-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.g-head h1{font-size:30px}
+.g-head .for{margin:0;font-size:14px;font-weight:700;color:#B8341D}
+.g-head .lead{margin:0;color:var(--muted);max-width:40ch;text-wrap:pretty}
+.g-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.checks{list-style:none;margin:0;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2.5px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--ink)}
+.checks li{display:flex;gap:10px;font-size:15px;line-height:1.4}
+.checks li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border:2.5px solid var(--ink);border-radius:4px;background:var(--teal)}
+.steps{display:flex;flex-direction:column;gap:18px}
+.step{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);box-shadow:5px 5px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+.step-h{display:flex;align-items:center;gap:10px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mango);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:16px}
+.step-h h3{font-family:var(--display);font-weight:400;font-size:18px;line-height:1.15;margin:0;text-wrap:balance}
+.step p{margin:0;font-size:15.5px;line-height:1.55}
+.result{display:flex;gap:8px;font-size:14px;font-weight:700;color:var(--teal);line-height:1.4}
+.result::before{content:"✓";font-weight:800}
+.code{border:2px dashed var(--ink);border-radius:14px;background:#FAF9FF;padding:12px 12px 10px}
+.code-lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pre-wrap{position:relative}
+.code pre{margin:0;font:400 12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.code.collapsed pre{max-height:9.6em;overflow:hidden}
+.code.collapsed .pre-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.4em;background:linear-gradient(rgba(250,249,255,0),#FAF9FF 85%);pointer-events:none}
+.code-bar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.sm{padding:6px 14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:12px;letter-spacing:.03em;cursor:pointer}
+.sm.go{background:var(--mango)}
+.sm:hover{background:var(--lilac)}
+.sm.go:hover{background:#ffd36a}
+.prod{border:2.5px solid var(--ink);border-radius:16px;background:var(--mango);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.prod .kicker{color:var(--ink)}
+.mist{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.mist li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.mist li::before{content:"✕";flex:none;font-weight:800;color:var(--coral);width:18px;text-align:center}
+.next{display:flex;align-items:center;gap:12px;padding:12px;border:2.5px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--ink);text-decoration:none}
+.next .th{width:64px;flex:none;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.next .nm{font-weight:800;line-height:1.25}
+.next .kicker{margin-bottom:2px}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:6px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"><p class="empty">Loading…</p></main>
+
+<script>
+(function(){
+  var S = { site:null, guides:[] };
+  var app = document.getElementById('app');
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function isUrl(u){ return typeof u==='string' && /^https?:\/\//i.test(u); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function bySlug(slug){ return S.guides.filter(function(g){return g.slug===slug;})[0]; }
+  function product(id){ return S.site.products.filter(function(p){return p.id===id;})[0]; }
+
+  /* ---------- illustrations (inside the white panel of every card) ---------- */
+  function sparkle(cx,cy,r,fill){
+    return '<path d="M'+cx+' '+(cy-r)+'Q'+cx+' '+cy+' '+(cx+r)+' '+cy+'Q'+cx+' '+cy+' '+cx+' '+(cy+r)+'Q'+cx+' '+cy+' '+(cx-r)+' '+cy+'Q'+cx+' '+cy+' '+cx+' '+(cy-r)+'Z" fill="'+fill+'" stroke="#15153B" stroke-width="4" stroke-linejoin="round"/>';
+  }
+  function artTrail(labels){
+    labels = labels || ['W4','W8','W12'];
+    function dot(x,y,t){ return '<circle cx="'+x+'" cy="'+y+'" r="38" fill="#FFC53D" stroke="#15153B" stroke-width="6"/><text x="'+x+'" y="'+(y+1)+'" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black,Arial Black,sans-serif" font-size="26" fill="#15153B">'+t+'</text>'; }
+    return '<svg viewBox="0 0 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A dotted trail with three weekly milestones leading to a flag">'+
+      '<path d="M70 470C230 470 200 300 390 320S590 440 680 280S790 170 850 150" fill="none" stroke="#15153B" stroke-width="8" stroke-dasharray="1 24" stroke-linecap="round"/>'+
+      '<circle cx="70" cy="470" r="20" fill="#fff" stroke="#15153B" stroke-width="6"/>'+
+      '<text x="70" y="518" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="24" fill="#15153B">START</text>'+
+      dot(390,320,labels[0])+dot(680,280,labels[1])+
+      '<line x1="850" y1="112" x2="850" y2="30" stroke="#15153B" stroke-width="7" stroke-linecap="round"/>'+
+      '<path d="M850 32L910 54L850 80Z" fill="#FF6B4F" stroke="#15153B" stroke-width="6" stroke-linejoin="round"/>'+
+      dot(850,150,labels[2])+
+      sparkle(210,170,34,'#FFC53D')+sparkle(560,150,24,'#D6D0FF')+sparkle(120,350,20,'#FF6B4F')+sparkle(560,520,22,'#BDEFDD')+
+      '</svg>';
+  }
+  function artEnvelope(){
+    return '<svg viewBox="0 -65 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A sealed envelope with a letter and sparkles">'+
+      '<rect x="270" y="50" width="380" height="190" rx="18" fill="#fff" stroke="#15153B" stroke-width="7"/>'+
+      '<path d="M320 100h280M320 140h280M320 180h190" stroke="#15153B" stroke-width="7" stroke-linecap="round" opacity=".35"/>'+
+      '<rect x="160" y="140" width="600" height="270" rx="24" fill="#FF6B4F" stroke="#15153B" stroke-width="7"/>'+
+      '<path d="M170 156L460 340L750 156" fill="#FF907A" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
+      '<circle cx="460" cy="320" r="44" fill="#FFC53D" stroke="#15153B" stroke-width="7"/>'+
+      '<path d="M460 296l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#fff" stroke="#15153B" stroke-width="4" stroke-linejoin="round"/>'+
+      sparkle(90,80,38,'#FFC53D')+sparkle(840,90,30,'#D6D0FF')+sparkle(850,350,34,'#BDEFDD')+sparkle(70,340,24,'#FFC53D')+sparkle(700,40,18,'#FF6B4F')+
+      '</svg>';
+  }
+  function artInvite(){
+    var conf = [[110,90,'#FF6B4F'],[820,70,'#FFC53D'],[780,360,'#D6D0FF'],[120,330,'#FFC53D'],[860,230,'#FF6B4F'],[60,200,'#D6D0FF'],[700,60,'#BDEFDD']];
+    var c = conf.map(function(p,i){ return i%2 ? '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="'+p[2]+'" stroke="#15153B" stroke-width="4"/>' : '<rect x="'+p[0]+'" y="'+p[1]+'" width="30" height="16" rx="4" fill="'+p[2]+'" stroke="#15153B" stroke-width="4" transform="rotate('+(i*35)+' '+p[0]+' '+p[1]+')"/>'; }).join('');
+    return '<svg viewBox="0 -65 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A party invitation with an RSVP button and confetti">'+c+
+      '<g transform="rotate(-5 460 220)">'+
+      '<rect x="270" y="30" width="380" height="380" rx="26" fill="#BDEFDD" stroke="#15153B" stroke-width="7"/>'+
+      '<text x="460" y="120" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="26" letter-spacing="4" fill="#15153B">YOU\'RE</text>'+
+      '<text x="460" y="190" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="68" fill="#15153B">INVITED</text>'+
+      '<path d="M340 238h240M370 270h180" stroke="#15153B" stroke-width="7" stroke-linecap="round" opacity=".35"/>'+
+      '<rect x="360" y="316" width="200" height="60" rx="30" fill="#FF6B4F" stroke="#15153B" stroke-width="6"/>'+
+      '<text x="460" y="347" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">RSVP</text>'+
+      '</g>'+
+      '<circle cx="690" cy="330" r="46" fill="#0F9F8C" stroke="#15153B" stroke-width="7"/>'+
+      '<path d="M668 332l17 18 30-36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '</svg>';
+  }
+  function art(cover){
+    cover = cover || {};
+    if(cover.art==='envelope') return artEnvelope();
+    if(cover.art==='invite') return artInvite();
+    return artTrail(cover.labels);
+  }
+
+  /* ---------- the card ---------- */
+  function titleHtml(g){
+    var t = esc(g.title);
+    if(g.highlight){ var h = esc(g.highlight); var i = t.indexOf(h); if(i>-1) t = t.slice(0,i)+'<mark>'+h+'</mark>'+t.slice(i+h.length); }
+    return t.replace(/([A-Za-z0-9]+-[A-Za-z0-9]+)/g,'<span style="white-space:nowrap">$1</span>');
+  }
+  function cardHtml(g){
+    return '<div class="card t-'+esc((g.cover||{}).theme||'lilac')+'"><div class="card-in" style="--ts:'+(g.titleSize||96)+'">'+
+      '<div class="c-top"><span class="c-pill">DIGICHOKHA GUIDE</span><span class="c-no">No. '+pad(g.number)+'</span></div>'+
+      '<h2 class="c-title">'+titleHtml(g)+'</h2>'+
+      '<p class="c-for">'+esc(g.forShort)+'</p>'+
+      '<div class="c-art">'+art(g.cover)+'</div>'+
+      '<div class="c-foot"><span>Full guide · link in bio</span><span class="c-arrow">→</span></div>'+
+    '</div></div>';
+  }
+  function tileHtml(g){
+    var inner = cardHtml(g) +
+      (g.kind==='reel' ? '<span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#15153B"/></svg></span>' : '') +
+      '<div class="cap">'+esc(g.caption||g.title)+(g.status==='soon' ? '<span class="badge">Coming soon</span>' : '')+'</div>';
+    return g.status==='live' ? '<a class="tile" href="#g-'+esc(g.slug)+'">'+inner+'</a>' : '<div class="tile">'+inner+'</div>';
+  }
+
+  /* ---------- small pieces ---------- */
+  function linkBtn(label,url,cls){
+    return isUrl(url) ? '<a class="btn '+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>'
+                      : '<span class="btn '+cls+' is-off" title="Link not added yet">'+esc(label)+'</span>';
+  }
+  var ICONS = {
+    trail:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linecap="round"><path d="M5 33C14 33 12 20 22 22S30 14 34 7" stroke-dasharray="1 5"/><circle cx="22" cy="22" r="4" fill="#fff"/><circle cx="5" cy="33" r="2.5" fill="#15153B"/><path d="M34 7v-4l5 2z" fill="#FF6B4F"/></svg>',
+    envelope:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linejoin="round"><rect x="4" y="9" width="32" height="23" rx="4" fill="#FF6B4F"/><path d="M5 11l15 12 15-12" fill="#FF907A"/><circle cx="20" cy="24" r="4" fill="#FFC53D"/></svg>',
+    invite:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linejoin="round"><rect x="7" y="5" width="26" height="30" rx="4" fill="#fff"/><path d="M13 14h14M13 20h9" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#0F9F8C"/><path d="M25 28l2 2 3-4" stroke="#fff" stroke-linecap="round"/></svg>'
+  };
+  function rowHtml(p){
+    var colors = {mango:'var(--mango)',peach:'var(--peach)',mint:'var(--mint)',lilac:'var(--lilac)'};
+    var live = isUrl(p.url);
+    var open = live ? '<a class="row" href="'+esc(p.url)+'" target="_blank" rel="noopener">' : '<div class="row">';
+    return open+'<span class="ico" style="background:'+(colors[p.color]||'#fff')+'">'+(ICONS[p.icon]||'')+'</span>'+
+      '<span class="txt"><span class="nm">'+esc(p.name)+'</span><br><span class="ln">'+esc(p.line)+'</span></span>'+
+      (live ? '<span class="arrow" aria-hidden="true">→</span>' : '<span class="tag off">Link soon</span>')+(live?'</a>':'</div>');
+  }
+  function footer(){ return '<div class="foot"><span>'+esc(S.site.footer)+'</span></div>'; }
+
+  /* ---------- pages ---------- */
+  function home(){
+    document.title = S.site.name;
+    var chips = (S.site.socials||[]).map(function(s){
+      return isUrl(s.url) ? '<a class="chip" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>' : '<span class="chip is-off" title="Link not added yet">'+esc(s.name)+'</span>';
+    }).join('');
+    return '<header class="hero"><div class="mark" aria-hidden="true">DC</div><div class="handle">'+esc(S.site.handle)+'</div>'+
+      '<h1 class="display">'+esc(S.site.name.toUpperCase())+'</h1><p>'+esc(S.site.tagline)+'</p><p>'+esc(S.site.bio)+'</p></header>'+
+      '<section><div class="sec"><h2>Products</h2></div><div class="rows">'+(S.site.products||[]).map(rowHtml).join('')+'</div></section>'+
+      '<section><div class="sec"><h2>Free guides</h2><a href="#guides">All guides →</a></div><div class="grid">'+S.guides.slice(0,4).map(tileHtml).join('')+'</div></section>'+
+      '<section><div class="sec"><h2>Follow</h2></div><div class="chips">'+chips+'</div></section>'+footer();
+  }
+  function allGuides(){
+    document.title = 'All guides · '+S.site.name;
+    return '<div class="pills"><a class="pill" href="#">← All my links</a><a class="pill on" href="#guides">All guides</a></div>'+
+      '<header class="hero"><div class="handle">'+esc(S.site.handle)+'</div><h1 class="display" style="font-size:34px">THE GUIDES BEHIND THE POSTS</h1>'+
+      '<p>Every post I share, written up step by step so you can do it yourself. Nothing to sign up for.</p></header>'+
+      '<div class="grid">'+S.guides.map(tileHtml).join('')+'</div>'+
+      '<div style="text-align:center"><a class="btn dark" href="#">Back to all links →</a></div>'+footer();
+  }
+  function stepHtml(st,i){
+    var out = '<article class="step"><div class="step-h"><span class="num">'+(i+1)+'</span><h3>'+esc(st.title)+'</h3></div><p>'+esc(st.body)+'</p>';
+    (st.blocks||[]).forEach(function(b){
+      out += '<div class="code collapsed"><div class="code-lbl">'+esc(b.label)+'</div><div class="pre-wrap"><pre>'+esc(b.text)+'</pre></div>'+
+        '<div class="code-bar"><button type="button" class="sm" data-act="toggle">Show all</button><button type="button" class="sm go" data-act="copy">Copy</button></div></div>';
+    });
+    if(st.product){
+      var p = product(st.product);
+      if(p) out += '<div class="prod"><span class="kicker">Do this step in '+esc(p.name)+'</span>'+linkBtn(st.productCta||('Open '+p.name),p.url,'dark')+'</div>';
+    }
+    (st.links||[]).forEach(function(l){ out += '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'; });
+    if(st.result) out += '<div class="result">'+esc(st.result)+'</div>';
+    return out+'</article>';
+  }
+  function guide(g){
+    document.title = g.title+' · '+S.site.name;
+    var nx = g.next && bySlug(g.next);
+    var nextHtml = nx ? ((nx.status==='live'?'<a class="next" href="#g-'+esc(nx.slug)+'">':'<div class="next">')+
+      '<div class="th">'+cardHtml(nx)+'</div><div><div class="kicker">Next guide'+(nx.status==='live'?'':' · coming soon')+'</div><div class="nm">'+esc(nx.caption||nx.title)+'</div></div>'+(nx.status==='live'?'</a>':'</div>')) : '';
+    return '<div class="pills"><a class="pill" href="#">← All my links</a><a class="pill" href="#guides">All guides</a></div>'+
+      '<div class="g-cover">'+cardHtml(g)+'</div>'+
+      '<header class="g-head"><span class="kicker">The guide behind the post</span><h1 class="display">'+esc(g.title)+'</h1>'+
+      '<p class="for">'+esc(g.forLine||g.forShort)+'</p><p class="lead">'+esc(g.promise)+'</p>'+
+      '<div class="g-btns">'+linkBtn('See the post',g.postUrl,'primary')+linkBtn(S.site.handle,(S.site.socials[0]||{}).url,'')+'</div></header>'+
+      '<section><div class="sec"><h2>What you need</h2><span>'+(g.needs||[]).length+' things</span></div><ul class="checks">'+(g.needs||[]).map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul></section>'+
+      '<section><div class="sec"><h2>The steps</h2><span>'+(g.steps||[]).length+' steps</span></div><div class="steps">'+(g.steps||[]).map(stepHtml).join('')+'</div></section>'+
+      '<section><div class="sec"><h2>Common mistakes</h2></div><ul class="mist">'+(g.mistakes||[]).map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></section>'+
+      nextHtml+footer();
+  }
+  function cardOnly(g){ document.title = g.title; return cardHtml(g); }
+
+  /* ---------- copy blocks ---------- */
+  function measureBlocks(){
+    Array.prototype.forEach.call(document.querySelectorAll('.code'),function(c){
+      var pre = c.querySelector('pre');
+      c.classList.remove('collapsed');
+      var full = pre.scrollHeight;
+      c.classList.add('collapsed');
+      if(full <= pre.clientHeight+4){ c.classList.remove('collapsed'); var t=c.querySelector('[data-act=toggle]'); if(t) t.style.display='none'; }
+    });
+  }
+  function flash(btn,txt){ var old = btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',old); btn.textContent=txt; clearTimeout(btn._t); btn._t=setTimeout(function(){btn.textContent=old;},1600); }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest('[data-act]'); if(!b) return;
+    var code = b.closest('.code'); var pre = code.querySelector('pre');
+    if(b.dataset.act==='toggle'){
+      var open = code.classList.toggle('collapsed');
+      b.textContent = open ? 'Show all' : 'Show less';
+    } else {
+      var text = pre.textContent;
+      var done = function(){ flash(b,'Copied'); };
+      var fallback = function(){
+        code.classList.remove('collapsed');
+        var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        flash(b,'Press Ctrl+C');
+      };
+      try{ navigator.clipboard.writeText(text).then(done,fallback); }catch(err){ fallback(); }
+    }
+  });
+
+  /* ---------- routing ---------- */
+  function route(){
+    var h = location.hash.replace(/^#/,'');
+    var html, cls = '';
+    if(h==='guides') html = allGuides();
+    else if(h.indexOf('g-')===0 && bySlug(h.slice(2)) && bySlug(h.slice(2)).status==='live') html = guide(bySlug(h.slice(2)));
+    else if(h.indexOf('card-')===0 && bySlug(h.slice(5))){ html = cardOnly(bySlug(h.slice(5))); cls='card-only'; }
+    else html = home();
+    document.body.className = cls;
+    app.innerHTML = html;
+    window.scrollTo(0,0);
+    requestAnimationFrame(measureBlocks);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measureBlocks);
+  }
+  window.addEventListener('hashchange',route);
+
+  Promise.all([fetch('data/site.json').then(function(r){return r.json();}), fetch('data/guides.json').then(function(r){return r.json();})])
+    .then(function(r){ S.site=r[0]; S.guides=(r[1].guides||r[1]).sort(function(a,b){return a.number-b.number;}); route(); })
+    .catch(function(){ app.innerHTML='<p class="empty">The guides could not be loaded. Refresh the page to try again.</p>'; });
+})();
+</script>
+</body>
+</html>
