@@ -11,7 +11,7 @@
       "tag": "App",
       "color": "mango",
       "icon": "trail",
-      "url": ""
+      "url": "https://digichokha.gumroad.com/l/goaltrail"
     },
     {
       "id": "santa-letter",
@@ -33,9 +33,18 @@
     }
   ],
   "socials": [
-    { "name": "Instagram", "url": "" },
-    { "name": "Pinterest", "url": "" },
-    { "name": "Threads", "url": "" }
+    {
+      "name": "Instagram",
+      "url": ""
+    },
+    {
+      "name": "Pinterest",
+      "url": ""
+    },
+    {
+      "name": "Threads",
+      "url": ""
+    }
   ],
   "footer": "© 2026 DigiChokha"
 }
