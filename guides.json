@@ -1,0 +1,142 @@
+{
+  "guides": [
+    {
+      "slug": "goal-to-12-week-roadmap",
+      "status": "live",
+      "kind": "carousel",
+      "number": 1,
+      "title": "Turn One Big Goal Into a 12-Week Roadmap",
+      "highlight": "Roadmap",
+      "titleSize": 96,
+      "caption": "Turn one big goal into a 12-week roadmap",
+      "forShort": "For anyone whose big goal keeps slipping",
+      "forLine": "For anyone with one goal that keeps slipping. The example used throughout: a final-year student preparing for campus placements.",
+      "promise": "By the end you'll have a finish line, three milestones and one clear target for every week of the next 12.",
+      "postUrl": "",
+      "cover": {
+        "theme": "lilac",
+        "art": "trail",
+        "labels": [
+          "W4",
+          "W8",
+          "W12"
+        ]
+      },
+      "needs": [
+        "One goal you keep putting off (just one)",
+        "A finish date no more than 12 weeks away",
+        "30 minutes without distractions",
+        "A notes app or a sheet of paper"
+      ],
+      "steps": [
+        {
+          "title": "Write the goal as a finish line",
+          "body": "\"Get better at coding\" has no finish line, so you can never tell whether you're on track. Rewrite it with an outcome, a date and proof. A goal you can check is a goal you can plan.",
+          "blocks": [
+            {
+              "label": "Template",
+              "text": "By [date], I will [specific outcome], and I'll know it's done because [proof I can show].\n\nExample:\nBy 28 February, I will finish placement prep for my top 5 companies, and I'll know it's done because I score 70% or more on 3 full mock tests."
+            }
+          ],
+          "result": "One sentence that says exactly what \"done\" looks like."
+        },
+        {
+          "title": "Split it into three milestones",
+          "body": "Work backwards from the finish line and put a checkpoint at week 4, week 8 and week 12. Each milestone should be something you could show another person, not a feeling.",
+          "blocks": [
+            {
+              "label": "Template",
+              "text": "Week 4: [what exists by then]\nWeek 8: [what exists by then]\nWeek 12: [the finish line from step 1]\n\nExample:\nWeek 4: Topic list complete, weak areas marked\nWeek 8: 30 practice problems solved, first mock test taken\nWeek 12: 3 full mock tests at 70% or more"
+            }
+          ],
+          "result": "Three checkpoints that tell you whether you're on track."
+        },
+        {
+          "title": "Give every week one target",
+          "body": "Each milestone sits four weeks apart. Give every week a single target, the one thing that moves you toward the next milestone. Pick three and you'll finish none. Replace every line below with your own.",
+          "blocks": [
+            {
+              "label": "Example: 12 weekly targets",
+              "text": "Week 1: Collect the syllabus and past papers for your top 5 companies\nWeek 2: Rate every topic red, amber or green\nWeek 3: Fix 2 red topics\nWeek 4: Milestone check. Is the topic list complete?\nWeek 5: 10 easy practice problems\nWeek 6: 10 medium practice problems\nWeek 7: Review every mistake from weeks 5 and 6\nWeek 8: Milestone check. Take your first full mock test\nWeek 9: Fix the 2 weakest topics from the mock\nWeek 10: Second full mock test\nWeek 11: Review mock 2 mistakes, revise one more topic\nWeek 12: Third full mock test. Check it against your finish line"
+            }
+          ],
+          "result": "A 12-line plan where every week has exactly one job."
+        },
+        {
+          "title": "Put the roadmap where you'll see it",
+          "body": "A notes app works. The part that usually breaks is looking at the plan every week. Goal Trail is built around a weekly roadmap, so this plan maps straight onto it: your finish line, your milestones and one target per week.",
+          "product": "goal-trail",
+          "productCta": "Open Goal Trail",
+          "result": "Your 12 weeks laid out as a roadmap you open every week."
+        },
+        {
+          "title": "Run a 10-minute check-in every Sunday",
+          "body": "A plan only works if you look at it. Once a week, answer four questions, then adjust next week. Don't rewrite the whole plan.",
+          "blocks": [
+            {
+              "label": "Weekly check-in",
+              "text": "1. Did I hit last week's target? (yes / partly / no)\n2. If not, what got in the way?\n3. What is the one target for this week?\n4. Does a milestone need to move? Change the date, not the goal."
+            }
+          ],
+          "result": "A weekly habit that keeps the plan alive."
+        }
+      ],
+      "mistakes": [
+        "Setting two or three targets for one week. Pick one.",
+        "Writing the goal as effort (\"study more\") instead of proof (\"score 70% or more\").",
+        "Dropping the whole plan after one missed week. Move the target forward and carry on."
+      ],
+      "next": "christmas-morning-in-10-minutes"
+    },
+    {
+      "slug": "christmas-morning-in-10-minutes",
+      "status": "soon",
+      "kind": "carousel",
+      "number": 2,
+      "title": "Make Christmas Morning Magical in 10 Minutes",
+      "highlight": "Magical",
+      "titleSize": 88,
+      "caption": "Make Christmas morning magical in 10 minutes",
+      "forShort": "For parents with a kid who still believes",
+      "cover": {
+        "theme": "peach",
+        "art": "envelope"
+      }
+    },
+    {
+      "slug": "get-friends-to-rsvp",
+      "status": "soon",
+      "kind": "carousel",
+      "number": 3,
+      "title": "How to Get Friends to Actually RSVP",
+      "highlight": "Actually RSVP",
+      "titleSize": 96,
+      "caption": "How to get friends to actually RSVP to your party",
+      "forShort": "For anyone hosting a party this season",
+      "cover": {
+        "theme": "mint",
+        "art": "invite"
+      }
+    },
+    {
+      "slug": "save-for-a-trip-in-8-weeks",
+      "status": "soon",
+      "kind": "carousel",
+      "number": 4,
+      "title": "Save for a Trip in 8 Weeks",
+      "highlight": "8 Weeks",
+      "titleSize": 108,
+      "caption": "Save for a trip in 8 weeks",
+      "forShort": "For anyone with a trip they keep postponing",
+      "cover": {
+        "theme": "mango",
+        "art": "trail",
+        "labels": [
+          "W3",
+          "W6",
+          "W8"
+        ]
+      }
+    }
+  ]
+}

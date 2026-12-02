@@ -1,0 +1,229 @@
+# DigiChokha admin settings.
+# ONE line to change before first use: the "repo" line below.
+# Replace GITHUB_USERNAME with your GitHub username (the name in your profile URL, github.com/<username>).
+
+backend:
+  name: github
+  repo: GITHUB_USERNAME/digichokha
+  branch: main
+
+publish_mode: simple
+media_folder: assets
+public_folder: /assets
+
+collections:
+  - name: settings
+    label: Links and products
+    files:
+      - name: site
+        label: Links, products and social links
+        file: data/site.json
+        format: json
+        fields:
+          - label: Brand name
+            name: name
+            widget: string
+          - label: Handle
+            name: handle
+            widget: string
+          - label: Tagline
+            name: tagline
+            widget: text
+          - label: Short bio
+            name: bio
+            widget: text
+          - label: Products
+            name: products
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - label: Id
+                name: id
+                widget: string
+                hint: "Lowercase with dashes, for example goal-trail. Guides use this to link to the product."
+              - label: Name
+                name: name
+                widget: string
+              - label: One-line description
+                name: line
+                widget: string
+              - label: Tag
+                name: tag
+                widget: string
+                hint: "A word or two, for example App or Digital gift."
+              - label: Colour
+                name: color
+                widget: select
+                options: [mango, peach, mint, lilac]
+              - label: Icon
+                name: icon
+                widget: select
+                options: [trail, envelope, invite]
+              - label: Link
+                name: url
+                widget: string
+                required: false
+                hint: "Full address starting with https://. Leave empty to show 'Link soon'."
+          - label: Social links
+            name: socials
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - label: Name
+                name: name
+                widget: string
+              - label: Link
+                name: url
+                widget: string
+                required: false
+                hint: "Full address starting with https://. Leave empty to grey it out."
+          - label: Footer line
+            name: footer
+            widget: string
+
+  - name: guides
+    label: Guides
+    files:
+      - name: guides
+        label: All guides
+        file: data/guides.json
+        format: json
+        fields:
+          - label: Guides
+            name: guides
+            widget: list
+            summary: "{{fields.number}}. {{fields.title}} ({{fields.status}})"
+            fields:
+              - label: Slug
+                name: slug
+                widget: string
+                hint: "Lowercase with dashes, used in the guide's web address. Do not change after publishing."
+              - label: Status
+                name: status
+                widget: select
+                options: [live, soon]
+                hint: "live = guide page is open. soon = card shows 'Coming soon' and is not clickable."
+              - label: Format of the matching post
+                name: kind
+                widget: select
+                options: [carousel, reel]
+              - label: Number
+                name: number
+                widget: number
+                value_type: int
+                min: 1
+                hint: "Order in the grid. Also printed on the card as No. 01."
+              - label: Title
+                name: title
+                widget: string
+              - label: Highlighted words in the title
+                name: highlight
+                widget: string
+                required: false
+                hint: "Must match words in the title exactly, for example Roadmap."
+              - label: Title size on the card
+                name: titleSize
+                widget: number
+                value_type: int
+                min: 60
+                max: 130
+                default: 96
+                required: false
+                hint: "Lower this if a long title does not fit the card."
+              - label: Caption under the card in the grid
+                name: caption
+                widget: string
+              - label: Short 'for' line on the card
+                name: forShort
+                widget: string
+              - label: Longer 'for' line on the guide page
+                name: forLine
+                widget: text
+                required: false
+              - label: Promise
+                name: promise
+                widget: text
+                required: false
+                hint: "What the reader will have by the end."
+              - label: Link to the Instagram post
+                name: postUrl
+                widget: string
+                required: false
+              - label: Cover card
+                name: cover
+                widget: object
+                fields:
+                  - label: Colour
+                    name: theme
+                    widget: select
+                    options: [lilac, mango, mint, peach]
+                  - label: Illustration
+                    name: art
+                    widget: select
+                    options: [trail, envelope, invite]
+                  - label: Milestone labels (trail only)
+                    name: labels
+                    widget: list
+                    required: false
+                    hint: "Exactly three short labels, for example W4, W8, W12."
+                    field:
+                      label: Label
+                      name: label
+                      widget: string
+              - label: What you need
+                name: needs
+                widget: list
+                required: false
+                field:
+                  label: Item
+                  name: item
+                  widget: string
+              - label: Steps
+                name: steps
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - label: Step title
+                    name: title
+                    widget: string
+                  - label: Explanation
+                    name: body
+                    widget: text
+                  - label: Copy-paste blocks
+                    name: blocks
+                    widget: list
+                    required: false
+                    summary: "{{fields.label}}"
+                    fields:
+                      - label: Label
+                        name: label
+                        widget: string
+                      - label: Text to copy
+                        name: text
+                        widget: text
+                  - label: Product used in this step
+                    name: product
+                    widget: string
+                    required: false
+                    hint: "A product Id from Links and products, for example goal-trail. Adds a 'Do this step in ...' button."
+                  - label: Product button text
+                    name: productCta
+                    widget: string
+                    required: false
+                  - label: What the reader ends up with
+                    name: result
+                    widget: string
+                    required: false
+              - label: Common mistakes
+                name: mistakes
+                widget: list
+                required: false
+                field:
+                  label: Mistake
+                  name: item
+                  widget: string
+              - label: Next guide (slug)
+                name: next
+                widget: string
+                required: false

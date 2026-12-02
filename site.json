@@ -1,0 +1,41 @@
+{
+  "name": "DigiChokha",
+  "handle": "@digichokha",
+  "tagline": "Simple digital products for goals, gifting and getting things done.",
+  "bio": "Every product comes with a free, step-by-step guide. Nothing to sign up for.",
+  "products": [
+    {
+      "id": "goal-trail",
+      "name": "Goal Trail",
+      "line": "Turn any goal into a weekly roadmap",
+      "tag": "App",
+      "color": "mango",
+      "icon": "trail",
+      "url": ""
+    },
+    {
+      "id": "santa-letter",
+      "name": "Santa Letter",
+      "line": "An interactive letter from Santa",
+      "tag": "Digital gift",
+      "color": "peach",
+      "icon": "envelope",
+      "url": ""
+    },
+    {
+      "id": "christmas-invite",
+      "name": "Christmas Party Invite",
+      "line": "An invite people actually open and answer",
+      "tag": "Interactive",
+      "color": "mint",
+      "icon": "invite",
+      "url": ""
+    }
+  ],
+  "socials": [
+    { "name": "Instagram", "url": "" },
+    { "name": "Pinterest", "url": "" },
+    { "name": "Threads", "url": "" }
+  ],
+  "footer": "© 2026 DigiChokha"
+}
