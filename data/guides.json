@@ -1,6 +1,83 @@
 {
   "guides": [
     {
+      "slug": "santa-letter-your-kid-will-keep",
+      "status": "live",
+      "kind": "carousel",
+      "number": 5,
+      "title": "A Santa Letter Your Kid Will Keep",
+      "highlight": "Santa Letter",
+      "titleSize": 96,
+      "caption": "How do I make a Santa letter my kid will actually keep?",
+      "forShort": "For parents who want a personal letter, not a template",
+      "forLine": "For a parent of a young child who wants a Santa letter that is really about them, in about 10 minutes. The example used throughout: Maya, age 6.",
+      "promise": "By the end you'll have a short, warm Santa letter written about your own child, ready to print and hide for Christmas morning.",
+      "postUrl": "",
+      "cover": {
+        "theme": "peach",
+        "art": "envelope"
+      },
+      "needs": [
+        "Five true facts about your child (step 1)",
+        "Any AI chat (Claude, ChatGPT or similar)",
+        "10 minutes",
+        "A printer, or a phone to save it as a PDF"
+      ],
+      "steps": [
+        {
+          "title": "Write down five true facts",
+          "body": "A letter feels magical when it is specific. Collect five facts about your child. Use a first name only: you never need a surname, address or school.",
+          "blocks": [
+            {
+              "label": "Your five facts",
+              "text": "1. First name and age:\n2. One kind thing they did this year:\n3. Something they are proud of:\n4. Pet or best friend's name:\n5. Their wish:\n\nExample:\n1. Maya, 6\n2. Helped her little brother tie his shoes\n3. Learned to ride her bike\n4. Biscuit the dog\n5. A telescope"
+            }
+          ],
+          "result": "Five true facts, ready to paste."
+        },
+        {
+          "title": "Paste the prompt into an AI chat",
+          "body": "Open any AI chat, paste the prompt and swap every [bracket] for your own facts. It tells the AI not to promise the wish, so you never get stuck with a promise you can't keep.",
+          "blocks": [
+            {
+              "label": "Copy this prompt",
+              "text": "Write a short letter from Santa to my child. Make it warm and playful, under 120 words, easy to read aloud to a [age]-year-old.\n\nChild's first name: [name]\nA kind thing they did this year: [kind thing]\nSomething they are proud of: [proud of]\nPet or best friend: [name]\nTheir wish: [wish]\n\nRules: mention the kind thing and the pet or friend. Do not promise the wish; say Santa and the elves will do their very best. No scary or naughty-list language. Sign off as Santa."
+            }
+          ],
+          "result": "A first draft of a letter that is clearly about your child."
+        },
+        {
+          "title": "Read it aloud, fix it, print it",
+          "body": "Read the letter aloud in a Santa voice. Wherever you stumble, ask the AI to fix that line. Then print it on cream or kraft paper, or save it as a PDF.",
+          "blocks": [
+            {
+              "label": "Fix-it prompt",
+              "text": "Make it shorter and warmer. Keep the kind thing and the pet. Use simpler words for a [age]-year-old."
+            }
+          ],
+          "result": "A final letter that sounds right out loud."
+        },
+        {
+          "title": "Deliver it like Santa did",
+          "body": "Tuck it by the cookie plate or in a stocking. Add one small clue: a jingle bell, a bit of glitter or a boot print in flour. Keep the clue small so the magic feels real.",
+          "result": "A letter waiting for your child on Christmas morning."
+        },
+        {
+          "title": "Want it ready-made and interactive?",
+          "body": "If you would rather not write it yourself, DigiChokha's Santa Letter is an interactive letter with magical Christmas elements that come to life. This step is optional: the steps above work on their own.",
+          "product": "santa-letter",
+          "productCta": "Open Santa Letter",
+          "result": "An interactive Santa letter, ready to share."
+        }
+      ],
+      "mistakes": [
+        "Promising the exact gift. Say Santa will do his very best.",
+        "Pasting a surname, address or school into an AI chat. First names only.",
+        "Writing it in grown-up language. Read it aloud and simplify."
+      ],
+      "next": "save-for-a-trip-in-8-weeks"
+    },
+    {
       "slug": "goal-to-12-week-roadmap",
       "status": "live",
       "kind": "carousel",
