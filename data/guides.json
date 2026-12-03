@@ -87,56 +87,6 @@
         "Writing it in grown-up language. Read it aloud and simplify."
       ],
       "next": "save-for-a-trip-in-8-weeks"
-    },
-    {
-      "slug": "christmas-morning-in-10-minutes",
-      "status": "soon",
-      "kind": "carousel",
-      "number": 2,
-      "title": "Make Christmas Morning Magical in 10 Minutes",
-      "highlight": "Magical",
-      "titleSize": 88,
-      "caption": "Make Christmas morning magical in 10 minutes",
-      "forShort": "For parents with a kid who still believes",
-      "forLine": "",
-      "promise": "",
-      "postUrl": "",
-      "cover": {
-        "theme": "peach",
-        "art": "envelope",
-        "labels": []
-      },
-      "needs": [],
-      "steps": [],
-      "mistakes": [],
-      "next": ""
-    },
-    {
-      "slug": "save-for-a-trip-in-8-weeks",
-      "status": "soon",
-      "kind": "carousel",
-      "number": 4,
-      "title": "Save for a Trip in 8 Weeks",
-      "highlight": "8 Weeks",
-      "titleSize": 108,
-      "caption": "Save for a trip in 8 weeks",
-      "forShort": "For anyone with a trip they keep postponing",
-      "forLine": "",
-      "promise": "",
-      "postUrl": "",
-      "cover": {
-        "theme": "mango",
-        "art": "trail",
-        "labels": [
-          "W3",
-          "W6",
-          "W8"
-        ]
-      },
-      "needs": [],
-      "steps": [],
-      "mistakes": [],
-      "next": ""
     }
   ]
 }
