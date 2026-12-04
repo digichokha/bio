@@ -221,10 +221,28 @@ body.card-only .wrap{max-width:none;padding:0}
       '<path d="M668 332l17 18 30-36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'+
       '</svg>';
   }
+  function artGift(){
+    return '<svg viewBox="0 -65 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A wrapped gift with a price tag and a stack of coins">'+
+      '<rect x="250" y="190" width="360" height="230" rx="18" fill="#FF6B4F" stroke="#15153B" stroke-width="7"/>'+
+      '<rect x="225" y="130" width="410" height="80" rx="16" fill="#FF907A" stroke="#15153B" stroke-width="7"/>'+
+      '<rect x="400" y="130" width="60" height="290" fill="#FFC53D" stroke="#15153B" stroke-width="7"/>'+
+      '<path d="M430 130C380 60 300 70 330 120C345 140 400 132 430 130Z" fill="#FFC53D" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
+      '<path d="M430 130C480 60 560 70 530 120C515 140 460 132 430 130Z" fill="#FFC53D" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
+      '<path d="M610 250L700 215L770 270L740 340L650 330Z" fill="#fff" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
+      '<circle cx="685" cy="250" r="10" fill="#15153B"/>'+
+      '<text x="712" y="305" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="40" fill="#15153B" transform="rotate(12 712 305)">$</text>'+
+      '<path d="M610 250C580 235 560 215 600 190" fill="none" stroke="#15153B" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cx="140" cy="400" rx="70" ry="22" fill="#FFC53D" stroke="#15153B" stroke-width="6"/>'+
+      '<ellipse cx="140" cy="372" rx="70" ry="22" fill="#FFC53D" stroke="#15153B" stroke-width="6"/>'+
+      '<ellipse cx="140" cy="344" rx="70" ry="22" fill="#FFC53D" stroke="#15153B" stroke-width="6"/>'+
+      sparkle(110,120,34,'#D6D0FF')+sparkle(820,90,30,'#BDEFDD')+sparkle(830,420,26,'#FFC53D')+sparkle(700,40,18,'#FF6B4F')+
+      '</svg>';
+  }
   function art(cover){
     cover = cover || {};
     if(cover.art==='envelope') return artEnvelope();
     if(cover.art==='invite') return artInvite();
+    if(cover.art==='gift') return artGift();
     return artTrail(cover.labels);
   }
 

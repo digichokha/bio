@@ -58,7 +58,7 @@ collections:
               - label: Icon
                 name: icon
                 widget: select
-                options: [trail, envelope, invite]
+                options: [trail, envelope, invite, gift]
               - label: Link
                 name: url
                 widget: string
@@ -160,7 +160,7 @@ collections:
                   - label: Illustration
                     name: art
                     widget: select
-                    options: [trail, envelope, invite]
+                    options: [trail, envelope, invite, gift]
                   - label: Milestone labels (trail only)
                     name: labels
                     widget: list

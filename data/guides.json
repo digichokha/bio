@@ -87,6 +87,109 @@
         "Writing it in grown-up language. Read it aloud and simplify."
       ],
       "next": "save-for-a-trip-in-8-weeks"
+    },
+    {
+      "slug": "christmas-gift-budget-plan",
+      "status": "live",
+      "kind": "carousel",
+      "number": 6,
+      "title": "Fit Everyone's Gifts Into Your Budget",
+      "highlight": "Your Budget",
+      "titleSize": 80,
+      "caption": "A budget per person, 3 ideas each, and a tracker.",
+      "forShort": "For 12 people and one budget",
+      "forLine": "For a working parent with 12 people to buy for, $600 to spend and three weeks left.",
+      "promise": "By the end you'll have a one-page gift plan: a budget for every person, 3 ideas under each limit, and a tracker that shows what's left.",
+      "postUrl": "",
+      "cover": {
+        "theme": "mint",
+        "art": "gift",
+        "labels": []
+      },
+      "needs": [
+        "A free AI chat: ChatGPT, Claude or Gemini",
+        "Your total gift budget for the season",
+        "Your list of people, with one or two things you know about each",
+        "Google Sheets (free) or a notes app",
+        "15 minutes"
+      ],
+      "steps": [
+        {
+          "title": "Start with one number",
+          "body": "Decide the total you'll spend on gifts this season. Subtract what you've already bought, plus wrapping, cards and shipping. A gift bought in October counts against the same total.",
+          "blocks": [
+            {
+              "label": "Your number",
+              "text": "Total for gifts this season: $[TOTAL]\nAlready bought: $[SPENT SO FAR]\nWrapping, cards, shipping: $[EXTRAS]\nLeft to spend: $[TOTAL minus the two lines above]"
+            }
+          ],
+          "result": "One number: what's left to spend.",
+          "product": "",
+          "productCta": ""
+        },
+        {
+          "title": "Let AI split it by person",
+          "body": "Paste this into your AI chat. The 10% buffer covers the person you forgot. Add up the budgets yourself to check the total.",
+          "blocks": [
+            {
+              "label": "Prompt: budget per person",
+              "text": "I have $[LEFT TO SPEND] left for Christmas gifts. Here's everyone I'm buying for:\n[NAME] - [relationship, e.g. my sister]\n[NAME] - [relationship]\n[add everyone]\n\nGroup them into 3 tiers: close family, friends, and extras (teachers, coworkers, hosts).\nGive each person a budget so the total is 10% UNDER my amount.\nShow a table: Name | Tier | Budget, with the total at the bottom."
+            }
+          ],
+          "result": "A table with every name, a budget each, and a total about 10% under your number.",
+          "product": "",
+          "productCta": ""
+        },
+        {
+          "title": "Get 3 ideas under each budget",
+          "body": "Give the AI two clues per person. Ask for price ranges, not exact prices.",
+          "blocks": [
+            {
+              "label": "Prompt: gift ideas",
+              "text": "For each person below, suggest 3 gift ideas within their budget:\n1 thing to buy, 1 experience, 1 homemade or personal idea.\nUse my clues. Nothing over budget. Give a price range, not an exact price.\n\n[NAME] - $[BUDGET] - [2 clues: a hobby, something they complained about, what they use every day]\n[NAME] - $[BUDGET] - [clues]"
+            }
+          ],
+          "result": "Three ideas under every name. Star the one you like.",
+          "product": "",
+          "productCta": ""
+        },
+        {
+          "title": "Over budget? Cut costs, not people",
+          "body": "If your starred ideas add up to more than your number, ask for cuts that keep everyone on the list.",
+          "blocks": [
+            {
+              "label": "Prompt: cut the total",
+              "text": "My gift plan is $[AMOUNT] over budget. Here it is:\n[PASTE YOUR TABLE]\n\nGive me 5 ways to cut it without dropping anyone. Consider: one gift for a couple or family, a gift draw for extended family, cheaper swaps for my starred ideas, and homemade options.\nShow the new total after each change."
+            }
+          ],
+          "result": "A short list of cuts, each with a new total. Pick until you're back under.",
+          "product": "",
+          "productCta": ""
+        },
+        {
+          "title": "Track it while you shop",
+          "body": "Ask for a table, paste it into a new Google Sheet, then add the left-to-spend formula in an empty cell (change 13 to your last row). If the table pastes into one column, ask for it as CSV and use File, Import.",
+          "blocks": [
+            {
+              "label": "Prompt: tracker table",
+              "text": "Turn my final plan into a table I can paste into Google Sheets.\nColumns: Name | Budget | Gift | Price paid | Bought? | Return by\nLeave Price paid, Bought? and Return by empty."
+            },
+            {
+              "label": "Formula: left to spend",
+              "text": "=SUM(B2:B13)-SUM(D2:D13)"
+            }
+          ],
+          "result": "A sheet where left to spend drops every time you type a price.",
+          "product": "",
+          "productCta": ""
+        }
+      ],
+      "mistakes": [
+        "Forgetting gifts you bought early. They count against the same total.",
+        "Leaving out the extras: wrapping, shipping, the teacher, the host gift.",
+        "Trusting AI prices. Check the real price before you buy.",
+        "Losing the receipt. Fill in Return by the day you buy."
+      ]
     }
   ]
 }
