@@ -123,9 +123,9 @@
               "text": "Total for gifts this season: $[TOTAL]\nAlready bought: $[SPENT SO FAR]\nWrapping, cards, shipping: $[EXTRAS]\nLeft to spend: $[TOTAL minus the two lines above]"
             }
           ],
-          "result": "One number: what's left to spend.",
           "product": "",
-          "productCta": ""
+          "productCta": "",
+          "result": "One number: what's left to spend."
         },
         {
           "title": "Let AI split it by person",
@@ -136,9 +136,9 @@
               "text": "I have $[LEFT TO SPEND] left for Christmas gifts. Here's everyone I'm buying for:\n[NAME] - [relationship, e.g. my sister]\n[NAME] - [relationship]\n[add everyone]\n\nGroup them into 3 tiers: close family, friends, and extras (teachers, coworkers, hosts).\nGive each person a budget so the total is 10% UNDER my amount.\nShow a table: Name | Tier | Budget, with the total at the bottom."
             }
           ],
-          "result": "A table with every name, a budget each, and a total about 10% under your number.",
           "product": "",
-          "productCta": ""
+          "productCta": "",
+          "result": "A table with every name, a budget each, and a total about 10% under your number."
         },
         {
           "title": "Get 3 ideas under each budget",
@@ -146,12 +146,12 @@
           "blocks": [
             {
               "label": "Prompt: gift ideas",
-              "text": "For each person below, suggest 3 gift ideas within their budget:\n1 thing to buy, 1 experience, 1 homemade or personal idea.\nUse my clues. Nothing over budget. Give a price range, not an exact price.\n\n[NAME] - $[BUDGET] - [2 clues: a hobby, something they complained about, what they use every day]\n[NAME] - $[BUDGET] - [clues]"
+              "text": "For each person below, suggest 3 gift ideas within their budget:\n1 thing to buy, 1 experience, 1 homemade or personal idea.\nUse my clues. Nothing over budget. Give a price range, not an exact price. \n\n[NAME] - $[BUDGET] - [2 clues: a hobby, something they complained about, what they use every day]\n[NAME] - $[BUDGET] - [clues]\n\nGive an option to select one or more options from the gift ideas. On selection Turn my plan into a table.\nColumns: Name | Budget | Gift | \nTotal the Budget amount and show if it is  in line with my budget or over my budget"
             }
           ],
-          "result": "Three ideas under every name. Star the one you like.",
           "product": "",
-          "productCta": ""
+          "productCta": "",
+          "result": "Three ideas under every name. Star the one you like."
         },
         {
           "title": "Over budget? Cut costs, not people",
@@ -162,9 +162,9 @@
               "text": "My gift plan is $[AMOUNT] over budget. Here it is:\n[PASTE YOUR TABLE]\n\nGive me 5 ways to cut it without dropping anyone. Consider: one gift for a couple or family, a gift draw for extended family, cheaper swaps for my starred ideas, and homemade options.\nShow the new total after each change."
             }
           ],
-          "result": "A short list of cuts, each with a new total. Pick until you're back under.",
           "product": "",
-          "productCta": ""
+          "productCta": "",
+          "result": "A short list of cuts, each with a new total. Pick until you're back under."
         },
         {
           "title": "Track it while you shop",
@@ -179,9 +179,9 @@
               "text": "=SUM(B2:B13)-SUM(D2:D13)"
             }
           ],
-          "result": "A sheet where left to spend drops every time you type a price.",
           "product": "",
-          "productCta": ""
+          "productCta": "",
+          "result": "A sheet where left to spend drops every time you type a price."
         }
       ],
       "mistakes": [
@@ -189,7 +189,8 @@
         "Leaving out the extras: wrapping, shipping, the teacher, the host gift.",
         "Trusting AI prices. Check the real price before you buy.",
         "Losing the receipt. Fill in Return by the day you buy."
-      ]
+      ],
+      "next": ""
     }
   ]
 }
