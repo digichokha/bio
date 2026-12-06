@@ -191,6 +191,123 @@
         "Losing the receipt. Fill in Return by the day you buy."
       ],
       "next": ""
+    },
+    {
+      "slug": "cut-back-on-gifts-family-message",
+      "status": "live",
+      "kind": "carousel",
+      "number": 7,
+      "title": "Tell Your Family You're Cutting Back on Gifts",
+      "highlight": "Cutting Back",
+      "titleSize": 72,
+      "caption": "Ready-to-send texts for the family group chat.",
+      "forShort": "For a family gift swap you can't afford",
+      "forLine": "For someone with a family gift swap, a tight December and a few weeks before Christmas.",
+      "promise": "By the end you'll have messages ready to send: one for the family group chat, one for a parent or in-law, a line for the kids, and short replies if someone pushes back.",
+      "postUrl": "",
+      "cover": {
+        "theme": "lilac",
+        "art": "envelope",
+        "labels": []
+      },
+      "needs": [
+        "A free AI chat: ChatGPT, Claude or Gemini",
+        "A list of who you swap gifts with",
+        "Your own honest reason for cutting back, in one sentence",
+        "Your phone, to send the messages"
+      ],
+      "steps": [
+        {
+          "title": "Pick your reason and your limit",
+          "body": "Decide what the money is going toward instead, and the most you'll spend. Your reason must be true. Your limit stays private: you never share a dollar amount with the family.",
+          "blocks": [
+            {
+              "label": "Your two lines",
+              "text": "My reason (true, one sentence): [e.g. paying down my card / a home repair / a calm January]\nMy limit (private): $[AMOUNT]"
+            }
+          ],
+          "product": "",
+          "productCta": "",
+          "result": "One honest reason and one private number."
+        },
+        {
+          "title": "Map who expects what",
+          "body": "List everyone you swap gifts with. Some of it is a real tradition. Some of it is habit. Ask AI to sort the list so you only have hard conversations where you need them.",
+          "blocks": [
+            {
+              "label": "Prompt: sort my list",
+              "text": "I'm cutting back on holiday gifts this year. Here's who I exchange gifts with and what we usually do:\n[NAME] - [relationship] - [what we usually do, e.g. each buy a gift / stockings / host gift]\n[NAME] - [relationship] - [usual exchange]\n[add everyone]\n\nSort each person into: KEEP as is, SHRINK (smaller or shared), or REPLACE (a different tradition).\nIf you're unsure, ask me a question first. Do not invent facts about anyone."
+            }
+          ],
+          "product": "",
+          "productCta": "",
+          "result": "Your list sorted into keep, shrink and replace."
+        },
+        {
+          "title": "Choose a swap for each",
+          "body": "For every person you shrink or replace, offer something instead of just saying no. Options: one gift each, a Secret Santa with a spending cap, a potluck instead of a restaurant, a handwritten note, or time together. People accept a change more easily when they get a plan.",
+          "blocks": [
+            {
+              "label": "Prompt: find the swaps",
+              "text": "For each person marked SHRINK or REPLACE below, suggest one alternative that costs me $[LIMIT] or less in total and still feels warm:\n[PASTE THE SHRINK AND REPLACE NAMES]\n\nChoose from: one gift each, Secret Santa with a spending cap, a potluck or shared meal, a handwritten note, or time together. Give one line of reasoning per person."
+            }
+          ],
+          "product": "",
+          "productCta": "",
+          "result": "One alternative for every person you're changing."
+        },
+        {
+          "title": "Write the messages",
+          "body": "Give the AI your reason, your swap and your rules. Keep each message short. The more you explain, the more there is to argue with. Lead with what you're doing, not what you can't afford. Read each one aloud and cut anything that isn't you.",
+          "blocks": [
+            {
+              "label": "Prompt: write my messages",
+              "text": "Write 3 short messages for me, each under 60 words, warm and plain:\n1) To my family group chat\n2) To [NAME], my [parent / in-law]\n3) One line to my kids, asking for their top two wishes\n\nUse only these facts:\nMy reason: [YOUR TRUE REASON]\nMy swap: [ONE GIFT EACH / SECRET SANTA WITH A CAP / POTLUCK / OTHER]\nSomething I'm looking forward to together: [e.g. cooking on the 24th]\n\nRules: no apology, no dollar amounts, do not invent a reason or an excuse. Lead with what I'm doing."
+            },
+            {
+              "label": "Example: family group chat",
+              "text": "Heads-up before anyone shops: I'm putting my holiday money toward [MY REASON] this year, so I'm keeping gifts small. Can we do [ONE GIFT EACH / SECRET SANTA WITH A LIMIT]? I'd love to [COOK TOGETHER / PLAY GAMES] instead. Love you all."
+            },
+            {
+              "label": "Example: to a parent or in-law",
+              "text": "Hi [NAME], I wanted to tell you early. This year we're keeping gifts small so we can focus on [MY REASON]. What I'm most looking forward to is [SHARED THING]. Can't wait to see you."
+            },
+            {
+              "label": "Example: to the kids",
+              "text": "We're picking fewer, better gifts this year. Tell me your top two."
+            }
+          ],
+          "product": "",
+          "productCta": "",
+          "result": "Three messages in your own voice, each under 60 words."
+        },
+        {
+          "title": "Send early, reply short",
+          "body": "Send before anyone buys or books anything. Send it in writing, not across the dinner table, so nobody has to react in front of everyone. If someone pushes back, repeat your plan once and stop. You don't owe a bigger explanation.",
+          "blocks": [
+            {
+              "label": "If someone pushes back",
+              "text": "I hear you, and I've thought about it. This is what works for me this year. I'm looking forward to seeing you on [DATE]."
+            },
+            {
+              "label": "If they offer to buy yours",
+              "text": "That's kind. Please don't. The best gift is [SHARED THING] together."
+            }
+          ],
+          "product": "",
+          "productCta": "",
+          "result": "Messages sent, and two short replies ready."
+        }
+      ],
+      "mistakes": [
+        "Apologizing at length. A long explanation reads as a debate you're willing to have.",
+        "Letting AI make up a reason. Use your real one, in one sentence.",
+        "Sharing your dollar limit. It invites haggling. Say what you're doing instead.",
+        "Waiting until the week of Christmas. Send it before anyone has bought a gift.",
+        "Announcing it at the table. Send it in writing first so people can react in private.",
+        "Changing the rules for one person only. If you scale back, tell everyone the same thing."
+      ],
+      "next": "christmas-gift-budget-plan"
     }
   ]
 }
