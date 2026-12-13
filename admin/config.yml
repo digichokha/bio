@@ -112,7 +112,7 @@ collections:
                 widget: number
                 value_type: int
                 min: 1
-                hint: "Order in the grid. Also printed on the card as No. 01."
+                hint: "Higher numbers show first, so give a new guide the next number. Also printed on the card as No. 01."
               - label: Title
                 name: title
                 widget: string

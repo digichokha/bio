@@ -385,7 +385,7 @@ body.card-only .wrap{max-width:none;padding:0}
   window.addEventListener('hashchange',route);
 
   Promise.all([fetch('data/site.json').then(function(r){return r.json();}), fetch('data/guides.json').then(function(r){return r.json();})])
-    .then(function(r){ S.site=r[0]; S.guides=(r[1].guides||r[1]).sort(function(a,b){return a.number-b.number;}); route(); })
+    .then(function(r){ S.site=r[0]; S.guides=(r[1].guides||r[1]).sort(function(a,b){return b.number-a.number;}); route(); })
     .catch(function(){ app.innerHTML='<p class="empty">The guides could not be loaded. Refresh the page to try again.</p>'; });
 })();
 </script>
