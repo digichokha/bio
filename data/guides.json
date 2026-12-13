@@ -308,6 +308,97 @@
         "Changing the rules for one person only. If you scale back, tell everyone the same thing."
       ],
       "next": "christmas-gift-budget-plan"
+    },
+    {
+      "slug": "weekly-time-block-buffer-reset",
+      "status": "live",
+      "kind": "carousel",
+      "number": 8,
+      "title": "The Weekly Time-Block & Buffer Reset",
+      "highlight": "Buffer Reset",
+      "titleSize": 84,
+      "caption": "A realistic week with room for surprises.",
+      "forShort": "For weeks that break by Tuesday",
+      "forLine": "For anyone juggling work, home and errands with surprise interruptions.",
+      "promise": "A calm, realistic weekly schedule with buffer time built in.",
+      "cover": {
+        "theme": "mango",
+        "art": "trail",
+        "labels": [
+          "Mon",
+          "Wed",
+          "Fri"
+        ]
+      },
+      "needs": [
+        "A free AI chat app, such as ChatGPT or Gemini",
+        "A weekly calendar or planner, digital or paper",
+        "A rough list of everything on your mind for the week",
+        "20–30 minutes once a week",
+        "Leave out account or card numbers, government IDs (such as PAN, Aadhaar or SSN), passwords and confidential files"
+      ],
+      "steps": [
+        {
+          "title": "Set it up once",
+          "body": "Save these rules in your AI app's custom instructions, or a project or Gem. If your app doesn't offer that, paste them at the start of the chat.",
+          "blocks": [
+            {
+              "label": "Saved instructions",
+              "text": "You are my Weekly Time-Block & Buffer Reset assistant. Help me turn a messy list of tasks and commitments into a realistic weekly schedule with built-in buffer time.\n\nRules:\n1. Never pack 100% of available hours. Keep roughly 20–25% of discretionary time as Buffer / Overflow blocks for delays, follow-ups, and unexpected tasks.\n2. Place fixed commitments and top priorities first, then group smaller similar tasks together.\n3. Keep daily task loads realistic—flag overload instead of squeezing too much into one day.\n4. Use simple, clear English and avoid hype or rigid perfectionism.\n5. Never ask for or process sensitive personal data (account numbers, IDs, passwords, confidential files)."
+            }
+          ],
+          "result": "You never have to re-explain your scheduling style."
+        },
+        {
+          "title": "Brain-dump your week",
+          "body": "Fill in the brackets with plain notes and paste it in. Messy is fine.",
+          "blocks": [
+            {
+              "label": "Input template",
+              "text": "Week of: [Start Date – End Date]\nMy day usually starts at: [Time]\nHard stop or wind-down time: [Time]\nFixed Commitments (meetings, shifts, commute, appointments, set family/class times):\n- [Day/Time]: [Commitment]\nOpen Tasks & Priorities (work, home, errands, projects—unfiltered):\n- [Task, and how long it takes if you know]\nBest focus time of day: [Morning / Afternoon / Evening / Varies]\nWeekly reset day & time: [e.g., Sunday 4:00 PM, 25 mins]"
+            }
+          ],
+          "result": "The AI works from your real limits instead of guessing."
+        },
+        {
+          "title": "Build the week",
+          "body": "Send this one prompt after your template. It sorts, blocks, adds buffer and stress-tests the plan in one go.",
+          "blocks": [
+            {
+              "label": "Build prompt",
+              "text": "Build my week from the details above, in one go.\n1. Sort open items into Must-Do This Week, Buffer/If-Time Permits, and Defer to Next Week. Do not invent deadlines.\n2. Place fixed commitments first, then focused blocks for my top priorities. Cap the heavy blocks per day.\n3. Put a Buffer / Overflow block on every working day and batch small admin and errand tasks into single slots.\n4. Tell me where this week is most likely to slip and which block to move if something runs long.\n\nWhere I gave no duration, estimate one and mark it (guess).\n\nUse this format:\nWEEKLY TIME-BLOCK & BUFFER RESET — [Week Dates]\nTop 3 Outcomes for the Week: 1, 2, 3\nDay-by-Day Plan: each day with [Time–Time]: [Block]\nSlippage Rule: If a task runs over, move lower-priority items into the next Buffer block—do not erase rest or push everything blindly to tomorrow."
+            }
+          ],
+          "result": "A day-by-day plan with buffer blocks and a slippage rule."
+        },
+        {
+          "title": "Check before you lock it",
+          "body": "Spend a minute on four checks. Buffer: are there visible slots, not one small gap on Friday? Reality: can you finish this with your energy and commitments? Batching: are small tasks grouped? Privacy: did you leave sensitive details out? If something fails, tell the AI what to change.",
+          "result": "You catch an over-full draft before it turns into guilt."
+        },
+        {
+          "title": "Use it, adjust it, review it",
+          "body": "Put the blocks in your calendar. Use the curveball prompt when plans change. At your next reset, fill in one tracker line.",
+          "blocks": [
+            {
+              "label": "Mid-week curveball",
+              "text": "Something new came up: [urgent item or delay], about [time].\nRefit the rest of my week. Use Buffer blocks first, keep my rest time, and tell me what moves or gets deferred."
+            },
+            {
+              "label": "Weekly tracker",
+              "text": "Week of:\nTop 3 outcomes done? (Y / Partial / N):\nBuffer blocks used (how many):\nBiggest time leak:\n1 adjustment for next week:"
+            }
+          ],
+          "result": "Each week your buffer size gets closer to what you need."
+        }
+      ],
+      "mistakes": [
+        "Scheduling 100% of your hours. One late meeting then breaks the plan. Keep the buffer.",
+        "Treating blocks as rigid rules. A block is a working plan, so move it when priorities shift.",
+        "Calling everything a top priority. If ten things are urgent, nothing gets protected time.",
+        "Skipping the reset after a messy week. That is when a 20-minute reset helps most."
+      ],
+      "next": ""
     }
   ]
 }
