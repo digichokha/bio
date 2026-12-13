@@ -414,12 +414,8 @@
       "promise": "A short, polite reply you have practiced and can say out loud.",
       "cover": {
         "theme": "peach",
-        "art": "trail",
-        "labels": [
-          "No",
-          "Trade",
-          "Later"
-        ]
+        "art": "overload",
+        "labels": []
       },
       "needs": [
         "Your own phone and a few quiet minutes",

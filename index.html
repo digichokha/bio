@@ -238,11 +238,34 @@ body.card-only .wrap{max-width:none;padding:0}
       sparkle(110,120,34,'#D6D0FF')+sparkle(820,90,30,'#BDEFDD')+sparkle(830,420,26,'#FFC53D')+sparkle(700,40,18,'#FF6B4F')+
       '</svg>';
   }
+  function artOverload(){
+    var K='#15153B', o='';
+    function R(x,y,w,h,r,f){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+K+'" stroke-width="7"/>'; }
+    function T(x,y,size,t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="'+size+'" fill="'+K+'">'+t+'</text>'; }
+    /* person behind the desk */
+    o+='<path d="M165 420V350C165 290 205 262 270 262S375 290 375 350V420Z" fill="#0F9F8C" stroke="'+K+'" stroke-width="7"/>';
+    o+='<circle cx="270" cy="190" r="68" fill="#FFD3C7" stroke="'+K+'" stroke-width="7"/>';
+    o+='<path d="M202 186C198 112 342 104 340 188C310 150 268 176 202 186Z" fill="'+K+'"/>';
+    o+='<circle cx="247" cy="201" r="7" fill="'+K+'"/><circle cx="297" cy="201" r="7" fill="'+K+'"/>';
+    o+='<path d="M250 234Q272 220 294 234" fill="none" stroke="'+K+'" stroke-width="6" stroke-linecap="round"/>';
+    o+='<path d="M355 150q14 22 0 30q-14-8 0-30Z" fill="#D6D0FF" stroke="'+K+'" stroke-width="4"/>';
+    /* desk */
+    o+=R(60,415,800,34,12,'#FFC53D');
+    o+='<path d="M120 449V500M800 449V500" stroke="'+K+'" stroke-width="12" stroke-linecap="round"/>';
+    /* stack of work */
+    var fills=['#D6D0FF','#fff','#BDEFDD','#fff','#FFD3C7','#fff'];
+    for(var i=0;i<6;i++){ o+=R(520+(i%2?18:-6),373-i*38,230,42,8,fills[i]); }
+    /* the one more thing, landing on top */
+    o+='<g transform="rotate(-9 640 105)">'+R(530,62,230,86,10,'#FF6B4F')+T(645,100,26,'ONE MORE')+T(645,130,26,'SMALL THING')+'</g>';
+    o+='<path d="M790 60l34-22M796 105h42M482 66l-34-20" stroke="'+K+'" stroke-width="7" stroke-linecap="round"/>';
+    return '<svg viewBox="0 -5 920 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A worried person at a desk with a tall stack of work and one more small thing landing on top">'+o+'</svg>';
+  }
   function art(cover){
     cover = cover || {};
     if(cover.art==='envelope') return artEnvelope();
     if(cover.art==='invite') return artInvite();
     if(cover.art==='gift') return artGift();
+    if(cover.art==='overload') return artOverload();
     return artTrail(cover.labels);
   }
 
