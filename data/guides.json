@@ -399,6 +399,110 @@
         "Skipping the reset after a messy week. That is when a 20-minute reset helps most."
       ],
       "next": ""
+    },
+    {
+      "slug": "say-no-to-extra-work",
+      "status": "live",
+      "kind": "carousel",
+      "number": 9,
+      "title": "Say No to Extra Work Without Sounding Difficult",
+      "highlight": "Extra Work",
+      "titleSize": 84,
+      "caption": "AI Spark of the Day #1",
+      "forShort": "For when your plate is already full",
+      "forLine": "For anyone about to say yes to \"one small thing\" they have no time for.",
+      "promise": "A short, polite reply you have practiced and can say out loud.",
+      "cover": {
+        "theme": "peach",
+        "art": "trail",
+        "labels": [
+          "No",
+          "Trade",
+          "Later"
+        ]
+      },
+      "needs": [
+        "Your own phone and a few quiet minutes",
+        "A free chatbot such as ChatGPT, Claude or Gemini (or use the ready-made replies in step 2)",
+        "No names, company, client or project details, and no real work messages or files",
+        "Your company's AI policy, if it has one"
+      ],
+      "steps": [
+        {
+          "title": "Describe it without details",
+          "body": "Do this on your own phone. Fill in the brackets in general words only.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "My manager asked me to take on [type of task, e.g. an extra report] by [when]. I already have [number] tasks due. I want to stay on good terms. Ask me up to 3 questions, one at a time, before you suggest anything. Do not ask for names or company details."
+            }
+          ],
+          "result": "The chatbot understands your situation."
+        },
+        {
+          "title": "Get three replies",
+          "body": "Answer its questions, then send this. If you are not using AI, pick one of the ready-made replies.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "Write three replies I can say out loud, each under 40 words: (a) a clear no, (b) yes, if another task moves, (c) not now, with a date. Plain, warm, no long apology."
+            },
+            {
+              "label": "Ready-made: no",
+              "text": "I can't take this on and do it well this week. I'd rather tell you now."
+            },
+            {
+              "label": "Ready-made: trade",
+              "text": "I can do this if [task] moves to next week. Which matters more?"
+            },
+            {
+              "label": "Ready-made: later",
+              "text": "I can't start today. I can start [day]. Does that work?"
+            }
+          ],
+          "result": "Three options to choose from."
+        },
+        {
+          "title": "Make it sound like you",
+          "body": "Choose one. Check that you would really say it and that you can keep any date in it. Where your office is more formal, the trade reply is often an easier start.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "Make option [a/b/c] sound like how I talk. My style is [casual/formal]. My manager is [direct/sensitive]. Remove anything stiff."
+            }
+          ],
+          "result": "One reply in your own voice."
+        },
+        {
+          "title": "Practice the pushback",
+          "body": "Answer as you would in real life. No chatbot? Ask a friend to say the line.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "Play my manager. Reply \"It's urgent, can't you just fit it in?\" Wait for my answer, then tell me in two lines what to improve."
+            }
+          ],
+          "result": "You have heard the hard part once."
+        },
+        {
+          "title": "Use it, then review",
+          "body": "Say it in your own words. If the answer is still yes, ask which current task should move. Afterward, note what happened and adjust for next time.",
+          "blocks": [
+            {
+              "label": "If they still say yes",
+              "text": "Happy to help. Which of my current tasks should move?"
+            }
+          ],
+          "result": "An agreed priority or a clear no."
+        }
+      ],
+      "mistakes": [
+        "Apologizing several times before you give the answer",
+        "Listing so many reasons that each one gets debated",
+        "Saying \"I'll try\" when you mean no",
+        "Pasting a real work message or company detail into a chatbot"
+      ],
+      "next": "weekly-time-block-buffer-reset"
     }
   ]
 }
