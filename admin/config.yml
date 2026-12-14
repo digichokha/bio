@@ -160,7 +160,7 @@ collections:
                   - label: Illustration
                     name: art
                     widget: select
-                    options: [trail, envelope, invite, gift, overload]
+                    options: [trail, envelope, invite, gift, overload, sheet]
                   - label: Milestone labels (trail only)
                     name: labels
                     widget: list

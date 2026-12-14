@@ -260,12 +260,30 @@ body.card-only .wrap{max-width:none;padding:0}
     o+='<path d="M790 60l34-22M796 105h42M482 66l-34-20" stroke="'+K+'" stroke-width="7" stroke-linecap="round"/>';
     return '<svg viewBox="0 -5 920 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A worried person at a desk with a tall stack of work and one more small thing landing on top">'+o+'</svg>';
   }
+  function artSheet(){
+    var K='#15153B', o='';
+    o+='<rect x="250" y="40" width="420" height="440" rx="28" fill="#fff" stroke="'+K+'" stroke-width="8"/>';
+    o+='<rect x="375" y="14" width="170" height="60" rx="18" fill="#FFC53D" stroke="'+K+'" stroke-width="8"/>';
+    var rows=[['INSURANCE','#D6D0FF'],['PAPERS','#BDEFDD'],['BANK','#FFD3C7'],['WHO TO CALL','#FFC53D']];
+    for(var i=0;i<rows.length;i++){ var y=108+i*90;
+      o+='<rect x="286" y="'+y+'" width="348" height="68" rx="14" fill="'+rows[i][1]+'" stroke="'+K+'" stroke-width="6"/>';
+      o+='<text x="308" y="'+(y+35)+'" dominant-baseline="central" font-family="Archivo Black,Arial Black,sans-serif" font-size="27" fill="'+K+'">'+rows[i][0]+'</text>';
+      o+='<path d="M582 '+(y+35)+'l12 13 22-27" fill="none" stroke="'+K+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    /* key and folder */
+    o+='<path d="M50 290h70l20 26h80v130a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16Z" fill="#FF6B4F" stroke="'+K+'" stroke-width="8" stroke-linejoin="round"/>';
+    o+='<circle cx="780" cy="170" r="52" fill="#FFC53D" stroke="'+K+'" stroke-width="8"/><circle cx="780" cy="170" r="16" fill="#fff" stroke="'+K+'" stroke-width="6"/>';
+    o+='<path d="M780 222v170M780 330h38M780 378h30" fill="none" stroke="'+K+'" stroke-width="16" stroke-linecap="round"/>';
+    o+=sparkle(130,130,36,'#FFC53D')+sparkle(866,60,26,'#D6D0FF')+sparkle(860,440,30,'#BDEFDD');
+    return '<svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A one-page sheet listing insurance, papers, bank and who to call, with a folder and a key">'+o+'</svg>';
+  }
   function art(cover){
     cover = cover || {};
     if(cover.art==='envelope') return artEnvelope();
     if(cover.art==='invite') return artInvite();
     if(cover.art==='gift') return artGift();
     if(cover.art==='overload') return artOverload();
+    if(cover.art==='sheet') return artSheet();
     return artTrail(cover.labels);
   }
 

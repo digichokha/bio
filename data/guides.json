@@ -499,6 +499,107 @@
         "Pasting a real work message or company detail into a chatbot"
       ],
       "next": "weekly-time-block-buffer-reset"
+    },
+    {
+      "slug": "family-where-everything-is",
+      "status": "live",
+      "kind": "carousel",
+      "number": 10,
+      "title": "Could Your Family Find It?",
+      "highlight": "Find It?",
+      "titleSize": 104,
+      "caption": "One page that says where everything is",
+      "forShort": "For the one who knows where everything is",
+      "forLine": "For anyone whose family would be stuck if they could not ask you.",
+      "promise": "One page that says where your important papers are and whom to call, tested by someone at home.",
+      "cover": {
+        "theme": "mint",
+        "art": "sheet",
+        "labels": []
+      },
+      "needs": [
+        "About 30 minutes",
+        "A free chatbot such as ChatGPT, Claude or Gemini (or the ready-made rows in step 1)",
+        "Paper, or a document you keep outside the chatbot",
+        "One family member or trusted person for the test",
+        "Never type account numbers, passwords, PINs or ID numbers into the chatbot or onto the sheet"
+      ],
+      "steps": [
+        {
+          "title": "Build your blank sheet",
+          "body": "Fill in your country, then answer its questions. Cross out rows you do not need. No AI? Start with the ready-made rows.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "Help me make a one-page blank \"where everything is\" sheet for my family. I live in [country]. First ask me up to 6 yes or no questions about my household, such as home, vehicle, children, insurance, loans and investments. Then make a table with these columns: Item, Where it is, Who to call. Include only rows that apply to me, 15 at most. Never ask for names of banks, account numbers, passwords or ID numbers."
+            },
+            {
+              "label": "Ready-made rows",
+              "text": "ID documents\nBank accounts (bank and place only)\nInsurance\nLoans\nHome papers or lease\nVehicle papers\nInvestments\nTax papers\nEmployer HR contact\nDoctor\nWill or nomination records\nPhone and password manager (where the access instructions are)"
+            }
+          ],
+          "result": "A blank sheet that fits your home."
+        },
+        {
+          "title": "Fill it away from the chatbot",
+          "body": "Copy the table to paper or your own document. Set a 15-minute timer. Write where each thing is and who to call. Put \"?\" where you do not know, and do not go hunting yet.",
+          "blocks": [
+            {
+              "label": "Example row",
+              "text": "Home insurance | Blue folder, bedroom cupboard | Our agent, number in my phone"
+            }
+          ],
+          "result": "A first version, gaps included."
+        },
+        {
+          "title": "Fix only the top three gaps",
+          "body": "Send row labels only. Do the three actions. Also check that your main accounts and policies have a nominee or beneficiary. In any country, use official bank, insurer and government sites for this and for unclaimed money. India: DigiLocker lets a nominee get read-only access after death; UDGAM covers unclaimed bank deposits, Bima Bharosa covers insurance and SEBI's MITRA covers mutual funds. US: after a death, the free NAIC locator helps find life insurance policies. It does not search for living people.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "These rows on my family sheet are still unknown: [list row labels]. Pick the 3 that would cause the most trouble in an emergency. For each, give one action I can finish in 10 minutes."
+            }
+          ],
+          "links": [
+            {
+              "label": "India: UDGAM (bank deposits)",
+              "url": "https://udgam.rbi.org.in/unclaimed-deposits/"
+            },
+            {
+              "label": "India: Bima Bharosa (insurance)",
+              "url": "https://bimabharosa.irdai.gov.in/"
+            },
+            {
+              "label": "US: NAIC policy locator guide",
+              "url": "https://content.naic.org/article/learn-how-use-naic-life-insurance-policy-locator"
+            }
+          ],
+          "result": "The worst gaps closed."
+        },
+        {
+          "title": "Test it on someone at home",
+          "body": "Hand your person the sheet, ask the questions and stay quiet while they search. If they get stuck, rewrite that row with a more exact place.",
+          "blocks": [
+            {
+              "label": "Prompt",
+              "text": "Write 3 short emergency questions to test a family \"where everything is\" sheet. Example: I am in hospital and the home insurance is due. Do not ask to see the sheet."
+            }
+          ],
+          "result": "You know someone else can use it."
+        },
+        {
+          "title": "Store it and set a date",
+          "body": "Keep one printed copy and one locked digital copy, and tell your trusted person where both are. Set a yearly reminder. Also update it after a move, a new policy, a marriage or a birth.",
+          "result": "A sheet that stays current."
+        }
+      ],
+      "mistakes": [
+        "Writing passwords or account numbers on the sheet",
+        "Sorting every paper before writing the page",
+        "Telling nobody where the sheet is",
+        "Treating it as a will. It is not one and has no legal effect."
+      ],
+      "next": "weekly-time-block-buffer-reset"
     }
   ]
 }
