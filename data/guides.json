@@ -700,6 +700,120 @@
         "No AI? Print the month and highlight rows in 6 colours: fixed, essentials, lifestyle, subscriptions, savings, transfers. Add each colour and compare with your salary."
       ],
       "next": "christmas-gift-budget-plan"
+    },
+    {
+      "slug": "realistic-savings-plan",
+      "status": "live",
+      "kind": "carousel",
+      "number": 12,
+      "title": "A Savings Plan You'll Actually Stick To",
+      "highlight": "Actually Stick To",
+      "titleSize": 98,
+      "caption": "How do I build a savings plan I'll actually stick to?",
+      "forShort": "For when you keep quitting your savings plan",
+      "forLine": "For anyone who wants to save, has tried before and stopped.",
+      "promise": "A savings planner you set up once, a savings amount that fits your real life, a weekly routine, a buffer for surprises and a plan for when you fall behind.",
+      "cover": {
+        "theme": "mango",
+        "art": "jar",
+        "labels": []
+      },
+      "needs": [
+        "A free AI chatbot (ChatGPT, Claude or Gemini)",
+        "Rough numbers: your take-home pay and your usual costs (rounded is fine)",
+        "A calculator to check the AI's sums",
+        "A quiet sitting the first time (time yourself)",
+        "Never paste account numbers, card numbers, ID numbers or passwords"
+      ],
+      "steps": [
+        {
+          "title": "Set up your savings planner once",
+          "body": "Create one place for this plan so you never have to repeat the rules. Use a Project (ChatGPT or Claude) or a Gem (Gemini). Name it \"My Savings Planner\" and paste the instructions below into its instructions box. If you cannot find Projects or Gems in your app or plan, paste the same text at the start of every new chat. Menus change, so look for \"Projects\", \"Gems\", \"custom instructions\" or \"instructions\". Check: open a new chat in the project and type \"Hello\". The planner should introduce itself and offer to start by asking about your money, one question at a time. Finance education only: no investment, tax or loan advice.",
+          "blocks": [
+            {
+              "label": "Project instructions",
+              "text": "You are my Savings Planner. I want a savings plan that survives real life, including bad weeks.\nRules:\n1. When you need information, ask me one question at a time and wait for my answer.\n2. Use only the numbers I give you. Never invent or guess figures. Show your sums so I can check them.\n3. Keep my currency as written. Round numbers are fine.\n4. Every plan has three levels: Normal, Light and Minimum. The Minimum is never zero.\n5. Never suggest borrowing money, skipping essentials, or making up a whole shortfall in one go.\n6. Give no investment, tax, legal or loan advice. If I ask, tell me to check with a qualified person.\n7. Do not judge my spending. Use plain English and short sentences.\n8. If I share an account number, card number, ID number or password, tell me to remove it and do not repeat it.\n9. When I type \"summary\", show my money snapshot, chosen target, slip card and progress table."
+            }
+          ],
+          "result": "A planner that follows your rules in every chat. The next steps happen inside it."
+        },
+        {
+          "title": "Get your real money picture",
+          "body": "Do not start with \"I'll save 20%\". Start with what is actually left after your costs. Check: add up the snapshot yourself on a calculator.",
+          "blocks": [
+            {
+              "label": "Prompt: Money picture",
+              "text": "Help me work out how much I can realistically save. Ask me about: my take-home pay and how often I am paid; bills and loan repayments that stay the same; food, transport and other costs that change; costs that only come a few times a year; and costs that keep catching me by surprise. When you have everything, give me a one-page snapshot: money in, must-pay costs, flexible spending, yearly costs spread per month, and what is left. Do not assume I can cut everything."
+            }
+          ],
+          "result": "One honest number for what is left each month."
+        },
+        {
+          "title": "Pick a target you can keep up",
+          "body": "Start from what you can afford, then work towards what you want. Check: pick the option you could still manage in your worst month, not the one that looks best.",
+          "blocks": [
+            {
+              "label": "Prompt: Target",
+              "text": "Using my snapshot, help me pick a savings amount I can keep up. I am saving for [goal]. I would like [amount] by [date]. Give me three options: Easy (fits my life as it is), Steady (needs one or two small changes), Stretch (hard but possible). For each one, show the amount per week and per month, the date I would reach my goal, and what would have to change. If my goal or date is unrealistic, say so and suggest a better one."
+            }
+          ],
+          "result": "One savings amount and one date."
+        },
+        {
+          "title": "Set up your routine",
+          "body": "Saving at the end of the month relies on willpower. Make it happen on payday instead. Check: set up the transfer in your bank app. You should see a scheduled transfer with the amount and the date.",
+          "blocks": [
+            {
+              "label": "Prompt: Routine",
+              "text": "I chose the [Easy / Steady / Stretch] option: [amount] [every week / every month]. Design my savings routine. Tell me how often to save, the best day (right after I am paid), where to keep the money so I do not spend it by accident, and how to make the transfer automatic. Keep it to 10 minutes a week or less. Give me a short list of actions with dates for the next 4 weeks. Remind me to check my own bank's features instead of guessing."
+            }
+          ],
+          "result": "Your savings move on payday without you doing anything."
+        },
+        {
+          "title": "Build your slip buffer",
+          "body": "This step is what keeps one bad week from ending the plan. Check: read the card. Could you follow it on a bad day? If not, ask the AI to make it simpler.",
+          "blocks": [
+            {
+              "label": "Prompt: Slip buffer",
+              "text": "Help me plan for the weeks that go wrong, using what I have told you. 1) List the costs that do not come every month and tell me how much to set aside each month for them, so they do not eat my savings. 2) Set my three levels: Normal (my chosen amount), Light (a smaller amount for a tight week), and Minimum (a small amount, never zero). 3) Give me one simple rule for choosing the level each week. 4) If I have to take money out of my savings, tell me how to put it back slowly without panic. Put it all on one card I can read in 10 seconds."
+            }
+          ],
+          "result": "A slip card. Save it as a note on your phone."
+        },
+        {
+          "title": "Do a weekly check-in",
+          "body": "Most plans die because nobody looks at them again. Chats do not always remember each other, so keep your check-ins in the same chat, or type \"summary\" at the start of each week and paste in your progress table if it is missing. Check: compare the total with your bank balance every week.",
+          "blocks": [
+            {
+              "label": "Prompt: Weekly check-in",
+              "text": "Be my weekly savings check-in. Each week I will tell you three things: what I planned to save, what I actually saved, and anything unexpected that happened. Each time: tell me whether I am on track for my goal, show my savings total so far (I will check it against my bank balance), tell me which level on my card to use next week, and give me one small change to try. Start a progress table and update it every week."
+            }
+          ],
+          "result": "You always know where you stand and what to do next week."
+        },
+        {
+          "title": "Know what to do when you fall behind",
+          "body": "You will probably have a month that goes wrong. That is the plan working as designed, not failing.",
+          "blocks": [
+            {
+              "label": "Prompt: Restart plan",
+              "text": "I have fallen behind on my savings. What happened: [short description]. My goal was [amount] by [date]. I have saved [amount] so far. Help me restart. Compare these options: carry on as planned, save less for a while, move my date, or change what I am aiming for. Give me the pros and cons of each and a plan for the next 4 weeks. I want to get back to saving regularly."
+            }
+          ],
+          "result": "A clear restart plan, so one bad month does not become the end of saving."
+        }
+      ],
+      "mistakes": [
+        "Picking a target that only works in a perfect month",
+        "Saving what is left at the end of the month instead of on payday",
+        "Keeping savings in the same account as daily spending",
+        "Letting a bad week mean zero. The minimum is never zero.",
+        "Trying to make up a whole shortfall in one go",
+        "Not checking the AI's sums against your bank balance",
+        "Pasting account numbers, card numbers or ID numbers into the chat"
+      ],
+      "next": ""
     }
   ]
 }

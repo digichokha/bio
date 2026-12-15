@@ -292,6 +292,29 @@ body.card-only .wrap{max-width:none;padding:0}
     o+=sparkle(380,60,30,'#BDEFDD')+sparkle(870,420,30,'#D6D0FF')+sparkle(400,440,26,'#FFD3C7');
     return '<svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A calendar showing the 20th, and a nearly empty wallet with a question mark as coins drift away">'+o+'</svg>';
   }
+  function artJar(){
+    var K='#15153B', o='';
+    function T(x,y,size,t,a){ return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-family="DM Sans,sans-serif" font-weight="800" font-size="'+size+'" fill="'+K+'">'+t+'</text>'; }
+    function coin(cx,cy,r){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#FFC53D" stroke="'+K+'" stroke-width="5"/>'; }
+    /* big savings jar */
+    o+='<rect x="130" y="40" width="200" height="40" rx="12" fill="'+K+'"/>';
+    o+='<rect x="90" y="70" width="280" height="330" rx="38" fill="#fff" stroke="'+K+'" stroke-width="8"/>';
+    o+='<rect x="98" y="250" width="264" height="142" rx="30" fill="#FFC53D"/>';
+    var r=24, y, x;
+    for(y=0;y<3;y++){ for(x=0;x<5;x++){ var cx=128+x*50+(y%2?24:0); if(cx<=332){ o+=coin(cx, 366-y*42, r); } } }
+    o+=T(230,452,34,'SAVINGS');
+    /* small buffer jar */
+    o+='<rect x="520" y="200" width="150" height="30" rx="10" fill="'+K+'"/>';
+    o+='<rect x="490" y="222" width="210" height="178" rx="30" fill="#fff" stroke="'+K+'" stroke-width="8"/>';
+    o+='<rect x="498" y="340" width="194" height="52" rx="22" fill="#FFC53D"/>';
+    for(x=0;x<4;x++){ o+=coin(530+x*44, 366, 17); }
+    o+=T(595,452,34,'BUFFER');
+    /* the bill drops toward the buffer */
+    o+='<g transform="rotate(10 760 90)"><rect x="660" y="30" width="200" height="130" rx="16" fill="#fff" stroke="'+K+'" stroke-width="8"/><path d="M668 40L760 106L852 40" fill="none" stroke="'+K+'" stroke-width="8" stroke-linejoin="round"/><text x="760" y="146" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="38" fill="#F2482B">BILL</text></g>';
+    o+='<path d="M690 190q-40 10-62 36" fill="none" stroke="'+K+'" stroke-width="8" stroke-linecap="round"/><path d="M606 202l22 26 30-10" fill="none" stroke="'+K+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+    o+=sparkle(420,110,30,'#BDEFDD')+sparkle(860,320,30,'#D6D0FF')+sparkle(30,200,24,'#FFD3C7');
+    return '<svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A big savings jar of coins and a small buffer jar, with a bill envelope dropping toward the buffer">'+o+'</svg>';
+  }
   function art(cover){
     cover = cover || {};
     if(cover.art==='envelope') return artEnvelope();
@@ -300,6 +323,7 @@ body.card-only .wrap{max-width:none;padding:0}
     if(cover.art==='overload') return artOverload();
     if(cover.art==='sheet') return artSheet();
     if(cover.art==='salary') return artSalary();
+    if(cover.art==='jar') return artJar();
     return artTrail(cover.labels);
   }
 
