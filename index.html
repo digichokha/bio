@@ -96,10 +96,12 @@ a.tile:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
 .card-in{--u:calc(100cqw / 1080);position:absolute;inset:0;padding:calc(80*var(--u));display:flex;flex-direction:column}
 .c-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:calc(40*var(--u))}
 .c-no{font-family:var(--display);font-size:calc(46*var(--u));color:var(--coral)}
-.c-title{font-family:var(--display);font-weight:400;font-size:calc(var(--ts,136)*var(--u));line-height:1.05;letter-spacing:-.015em;margin:calc(90*var(--u)) 0 0}
+.c-title{font-family:var(--display);font-weight:400;font-size:calc(var(--ts,136)*var(--u));line-height:1.05;letter-spacing:-.015em;margin:calc(44*var(--u)) 0 0;text-wrap:balance}
 .c-title mark{color:inherit;background:linear-gradient(transparent 60%,var(--mango) 60%,var(--mango) 92%,transparent 92%);
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
-.c-for{font-weight:500;font-size:calc(52*var(--u));line-height:1.35;margin:calc(50*var(--u)) 0 0}
+.c-for{font-weight:500;font-size:calc(52*var(--u));line-height:1.35;margin:calc(24*var(--u)) 0 0}
+.c-art{flex:1;min-height:0;display:flex;margin:calc(20*var(--u)) 0}
+.c-art svg{width:100%;height:100%;display:block}
 .c-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:calc(42*var(--u))}
 .c-arrow{font-family:var(--display);font-size:calc(56*var(--u));color:var(--coral)}
 /* small grid tiles: drop the footer and enlarge the small print so it stays readable on a phone */
@@ -286,11 +288,12 @@ body.card-only .wrap{max-width:none;padding:0}
     return t.replace(/([A-Za-z0-9]+-[A-Za-z0-9]+)/g,'<span style="white-space:nowrap">$1</span>');
   }
   function cardHtml(g){
-    var n = String(g.title).length, ts = n<=24 ? 170 : n<=34 ? 150 : n<=40 ? 136 : 116;
+    var n = String(g.title).length, ts = n<=24 ? 124 : n<=34 ? 108 : n<=40 ? 98 : 88;
     return '<div class="card"><div class="card-in" style="--ts:'+ts+'">'+
       '<div class="c-top"><span>DigiChokha guide</span><span class="c-no">No. '+pad(g.number)+'</span></div>'+
       '<h2 class="c-title">'+titleHtml(g)+'</h2>'+
       '<p class="c-for">'+esc(g.forShort)+'</p>'+
+      '<div class="c-art">'+art(g.cover)+'</div>'+
       '<div class="c-foot"><span>Full guide · link in bio</span><span class="c-arrow">→</span></div>'+
     '</div></div>';
   }
