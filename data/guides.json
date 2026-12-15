@@ -600,6 +600,106 @@
         "Treating it as a will. It is not one and has no legal effect."
       ],
       "next": "weekly-time-block-buffer-reset"
+    },
+    {
+      "slug": "where-does-my-salary-go",
+      "status": "live",
+      "kind": "carousel",
+      "number": 11,
+      "title": "Where Does My Salary Go? AI Expense Analysis",
+      "highlight": "Salary Go?",
+      "titleSize": 88,
+      "caption": "How do I find out where my salary goes each month?",
+      "forShort": "For when your salary is gone by the 20th",
+      "forLine": "For anyone who gets paid, pays the bills and still cannot say where the rest went.",
+      "promise": "A one-page salary autopsy for last month: where your money went, your 3 biggest leaks and one change to try next month.",
+      "cover": {
+        "theme": "lilac",
+        "art": "salary",
+        "labels": []
+      },
+      "needs": [
+        "A free AI chatbot (ChatGPT, Claude or Gemini)",
+        "One month of your transactions, as a downloaded file or a copied list from your bank, card or payment app",
+        "A calculator or spreadsheet to check the totals",
+        "About 30 minutes the first time",
+        "Remove account numbers, card numbers, government ID numbers and passwords before you paste anything"
+      ],
+      "steps": [
+        {
+          "title": "Set up your spending analyst once",
+          "body": "Save these rules in your AI app's custom instructions, or a project or Gem. If your app has none, paste them at the start of each chat.",
+          "blocks": [
+            {
+              "label": "Saved instructions",
+              "text": "You are my Spending Analyst. I will give you one month of my own transactions. Rules:\n1. Use only the rows I give you. Never invent, assume or add transactions.\n2. Keep my currency as written. Do not convert it.\n3. Show row counts and totals so I can check them against my statement.\n4. If you are unsure of a category, mark it UNKNOWN. Do not guess.\n5. Moves between my own accounts, card bill payments and refunds are TRANSFER, not spending. Ask me if unsure.\n6. Give no investment, tax, legal or loan advice. Suggest habit changes only.\n7. If you see an account number, card number, ID number or password, tell me to remove it and do not repeat it.\n8. Use plain English and short sentences."
+            }
+          ],
+          "result": "You never have to explain the rules again."
+        },
+        {
+          "title": "Gather one month and clean it",
+          "body": "Pick last full month. In your bank, card or payment app, export or copy the transaction list. Keep three things per row: date, description, amount. Delete account numbers, card numbers and reference IDs. Read the first 5 rows to check nothing private is left. If you cannot export, copy the list from the app screen. If you add a card statement, paste it as a second block and label it, so card bill payments on your bank list count as TRANSFER and nothing is counted twice.",
+          "blocks": [
+            {
+              "label": "Input template",
+              "text": "Month: [Month Year]\nMoney in from my salary (rough): [amount]\nFixed costs I already know: [rent or housing, loan repayments, insurance]\nTransactions (date | description | amount, money out as negative):\n[paste rows]"
+            }
+          ],
+          "result": "A clean month of data with no private numbers in it."
+        },
+        {
+          "title": "Tag every line",
+          "body": "Send this after your data. Answer its questions about UNKNOWN rows, then fix any wrong tags. If the reply cuts off, send the rows in smaller batches and ask the AI to carry on from the last row.",
+          "blocks": [
+            {
+              "label": "Tag prompt",
+              "text": "Tag every transaction row in the data above. Use only these categories:\nFIXED: rent or housing, loan repayments, insurance, bills that are the same each month\nESSENTIALS: groceries, transport, medicine, school or childcare, bills that vary\nLIFESTYLE: eating out, delivery, shopping, entertainment, travel, gifts\nSUBSCRIPTIONS: recurring app, media or membership charges\nSAVINGS: money moved to savings or investments\nTRANSFER: moves between my own accounts, card bill payments, refunds\nUNKNOWN: anything you cannot place\nReturn a table: Row | Description | Amount | Category | Why (3 words). Do not skip rows. After the table, list every UNKNOWN row and ask me one question about each."
+            },
+            {
+              "label": "Fix a tag",
+              "text": "Row [number] is [category]. Apply the same rule to any matching rows and list which rows changed."
+            }
+          ],
+          "result": "Every row has a category, and the doubtful ones are marked."
+        },
+        {
+          "title": "Check the numbers before you trust them",
+          "body": "Compare the row count and the money in and money out totals with your statement. Add up two categories yourself in a calculator or spreadsheet. Look at your 5 biggest rows and confirm each sits in the right category. If anything is off, tell the AI which rows it missed or mis-tagged. This is the step where you judge, not the AI. AI can sort lines well and still miscount.",
+          "blocks": [
+            {
+              "label": "Totals prompt",
+              "text": "Give me: 1) the number of rows you tagged, 2) total money in, 3) total money out, 4) the total per category and its percentage of money out. Show TRANSFER and SAVINGS separately and do not count them as spending. Show your working as a short list so I can check it."
+            }
+          ],
+          "result": "Totals you have checked yourself."
+        },
+        {
+          "title": "Read the story, pick one change, set a review date",
+          "body": "Run the autopsy, pick one of the 3 options and save the page where you will see it. Then pick a fixed day each month, after your salary and statements arrive, and repeat steps 2 to 5. Next month, paste your saved rules list first.",
+          "blocks": [
+            {
+              "label": "Autopsy prompt",
+              "text": "Using the numbers we checked, write my one-page salary autopsy:\n1. Where my money went: each category as a percentage of my salary, biggest first.\n2. My 3 biggest leaks: the lifestyle categories or repeated small payments with the highest total.\n3. Subscriptions: list each one with its monthly amount, and flag any I may have forgotten.\n4. One change for next month: give me 3 options, each with the amount it would free up. I will pick one.\n5. One question to ask myself.\nDo not judge me. Do not give investment, tax or loan advice."
+            },
+            {
+              "label": "Save for next month",
+              "text": "List the tagging rules I corrected today, for example [shop name] = [category], so I can paste them next month."
+            }
+          ],
+          "result": "You know where your salary went, and next month you can see if your change worked."
+        }
+      ],
+      "mistakes": [
+        "Counting card bill payments and the purchases on the card, so spending is double",
+        "Treating money moved to savings as spent, or transfers to yourself as spending",
+        "Trusting AI totals without checking them against the statement",
+        "Judging your whole year from one unusual month, such as annual bills, holidays or a trip",
+        "Trying to cut everything at once. Pick one change.",
+        "Pasting account numbers, card numbers or ID numbers into the chat",
+        "No AI? Print the month and highlight rows in 6 colours: fixed, essentials, lifestyle, subscriptions, savings, transfers. Add each colour and compare with your salary."
+      ],
+      "next": "christmas-gift-budget-plan"
     }
   ]
 }

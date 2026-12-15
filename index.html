@@ -271,6 +271,27 @@ body.card-only .wrap{max-width:none;padding:0}
     o+=sparkle(130,130,36,'#FFC53D')+sparkle(866,60,26,'#D6D0FF')+sparkle(860,440,30,'#BDEFDD');
     return '<svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A one-page sheet listing insurance, papers, bank and who to call, with a folder and a key">'+o+'</svg>';
   }
+  function artSalary(){
+    var K='#15153B', o='';
+    function T(x,y,size,t,f,a){ return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-family="Archivo Black,Arial Black,sans-serif" font-size="'+size+'" fill="'+(f||K)+'">'+t+'</text>'; }
+    /* calendar showing the 20th */
+    o+='<rect x="40" y="60" width="270" height="330" rx="26" fill="#fff" stroke="'+K+'" stroke-width="8"/>';
+    o+='<path d="M40 112a26 26 0 0 1 26-26h218a26 26 0 0 1 26 26v52H40Z" fill="#F2482B" stroke="'+K+'" stroke-width="8"/>';
+    o+=T(175,146,36,'DEC','#fff');
+    o+=T(175,300,124,'20');
+    o+='<path d="M96 30v56M254 30v56" stroke="'+K+'" stroke-width="14" stroke-linecap="round"/>';
+    /* wallet, nearly empty */
+    o+='<rect x="430" y="170" width="300" height="220" rx="30" fill="#FFC53D" stroke="'+K+'" stroke-width="8"/>';
+    o+='<rect x="620" y="240" width="140" height="84" rx="22" fill="#fff" stroke="'+K+'" stroke-width="8"/>';
+    o+='<circle cx="662" cy="282" r="12" fill="'+K+'"/>';
+    o+=T(520,300,130,'?','#F2482B');
+    /* coins drifting away */
+    var c=[[470,110,30],[580,70,24],[700,110,28],[800,60,22],[860,150,26]];
+    for(var i=0;i<c.length;i++){ o+='<circle cx="'+c[i][0]+'" cy="'+c[i][1]+'" r="'+c[i][2]+'" fill="#FFC53D" stroke="'+K+'" stroke-width="7"/><path d="M'+(c[i][0]-9)+' '+c[i][1]+'h18" stroke="'+K+'" stroke-width="6" stroke-linecap="round"/>'; }
+    o+='<path d="M500 150q-8-24 6-40M650 150q-4-34 8-60M770 150q8-26 14-50" fill="none" stroke="'+K+'" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>';
+    o+=sparkle(380,60,30,'#BDEFDD')+sparkle(870,420,30,'#D6D0FF')+sparkle(400,440,26,'#FFD3C7');
+    return '<svg viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A calendar showing the 20th, and a nearly empty wallet with a question mark as coins drift away">'+o+'</svg>';
+  }
   function art(cover){
     cover = cover || {};
     if(cover.art==='envelope') return artEnvelope();
@@ -278,6 +299,7 @@ body.card-only .wrap{max-width:none;padding:0}
     if(cover.art==='gift') return artGift();
     if(cover.art==='overload') return artOverload();
     if(cover.art==='sheet') return artSheet();
+    if(cover.art==='salary') return artSalary();
     return artTrail(cover.labels);
   }
 
