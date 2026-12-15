@@ -12,12 +12,12 @@
    Every cover is a 4:5 card (1080x1350) so the same card is the site tile and the IG post. */
 :root{
   --ink:#15153B;
-  --paper:#ECEEF8;
+  --paper:#FAF9F6;
   --card:#FFFFFF;
-  --muted:#51517A;
+  --muted:#3A3A5C;
   --mango:#FFC53D;
-  --coral:#FF6B4F;
-  --teal:#0F9F8C;
+  --coral:#F2482B;
+  --teal:#15153B;
   --lilac:#D6D0FF;
   --mint:#BDEFDD;
   --peach:#FFD3C7;
@@ -31,8 +31,6 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;color:var(--ink);font:400 16px/1.55 var(--body);
   background-color:var(--paper);
-  background-image:radial-gradient(circle,rgba(21,21,59,.14) 1px,transparent 1.3px);
-  background-size:18px 18px;
   min-height:100vh;
 }
 a{color:inherit}
@@ -94,27 +92,21 @@ a.tile:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
 .tile .play{position:absolute;right:8px;bottom:8px;z-index:2;width:26px;height:26px;border-radius:8px;background:var(--mango);border:2px solid var(--ink);display:grid;place-items:center}
 
 /* THE CARD (4:5, designed at 1080x1350, scales with its container) */
-.card{container-type:inline-size;aspect-ratio:4/5;width:100%;position:relative;overflow:hidden;background:var(--lilac)}
-.card.t-lilac{background:var(--lilac)}
-.card.t-mango{background:var(--mango)}
-.card.t-mint{background:var(--mint)}
-.card.t-peach{background:var(--peach)}
-.card-in{--u:calc(100cqw / 1080);position:absolute;inset:0;padding:calc(64*var(--u)) calc(72*var(--u)) calc(64*var(--u));
-  display:flex;flex-direction:column;gap:calc(28*var(--u))}
-.c-top{display:flex;justify-content:space-between;align-items:center}
-.c-pill{background:var(--card);border:calc(5*var(--u)) solid var(--ink);border-radius:999px;padding:calc(10*var(--u)) calc(26*var(--u));
-  font-weight:800;font-size:calc(26*var(--u));letter-spacing:.1em;line-height:1.2}
-.c-no{font-family:var(--display);font-size:calc(34*var(--u))}
-.c-title{font-family:var(--display);font-weight:400;font-size:calc(var(--ts,96)*var(--u));line-height:1.04;letter-spacing:-.015em;margin:calc(14*var(--u)) 0 0;text-wrap:balance}
-.c-title mark{background:var(--ink);color:var(--card);padding:0 calc(14*var(--u));border-radius:calc(12*var(--u));
+.card{container-type:inline-size;aspect-ratio:4/5;width:100%;position:relative;overflow:hidden;background:var(--paper)}
+.card-in{--u:calc(100cqw / 1080);position:absolute;inset:0;padding:calc(80*var(--u));display:flex;flex-direction:column}
+.c-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:calc(40*var(--u))}
+.c-no{font-family:var(--display);font-size:calc(46*var(--u));color:var(--coral)}
+.c-title{font-family:var(--display);font-weight:400;font-size:calc(var(--ts,136)*var(--u));line-height:1.05;letter-spacing:-.015em;margin:calc(90*var(--u)) 0 0}
+.c-title mark{color:inherit;background:linear-gradient(transparent 60%,var(--mango) 60%,var(--mango) 92%,transparent 92%);
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
-.c-for{font-weight:700;font-size:calc(38*var(--u));line-height:1.3;margin:0;max-width:24em}
-.c-art{flex:1;min-height:0;background:var(--card);border:calc(6*var(--u)) solid var(--ink);border-radius:calc(36*var(--u));
-  box-shadow:calc(12*var(--u)) calc(12*var(--u)) 0 var(--ink);overflow:hidden;display:flex}
-.c-art svg{width:100%;height:100%;display:block}
-.c-foot{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:calc(30*var(--u));letter-spacing:.04em;text-transform:uppercase;
-  padding-top:calc(6*var(--u))}
-.c-arrow{font-family:var(--display);font-size:calc(46*var(--u))}
+.c-for{font-weight:500;font-size:calc(52*var(--u));line-height:1.35;margin:calc(50*var(--u)) 0 0}
+.c-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:calc(42*var(--u))}
+.c-arrow{font-family:var(--display);font-size:calc(56*var(--u));color:var(--coral)}
+/* small grid tiles: drop the footer and enlarge the small print so it stays readable on a phone */
+.tile .c-foot{display:none}
+.tile .c-top{font-size:calc(52*var(--u))}
+.tile .c-no{font-size:calc(56*var(--u))}
+.tile .c-for{font-size:calc(66*var(--u))}
 body.card-only{background:none}
 body.card-only .wrap{max-width:none;padding:0}
 
@@ -123,7 +115,7 @@ body.card-only .wrap{max-width:none;padding:0}
 .g-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .g-head h1{font-size:30px}
-.g-head .for{margin:0;font-size:14px;font-weight:700;color:#B8341D}
+.g-head .for{margin:0;font-size:14px;font-weight:700;color:#15153B}
 .g-head .lead{margin:0;color:var(--muted);max-width:40ch;text-wrap:pretty}
 .g-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
 .checks{list-style:none;margin:0;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2.5px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--ink)}
@@ -189,24 +181,24 @@ body.card-only .wrap{max-width:none;padding:0}
       '<text x="70" y="518" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="24" fill="#15153B">START</text>'+
       dot(390,320,labels[0])+dot(680,280,labels[1])+
       '<line x1="850" y1="112" x2="850" y2="30" stroke="#15153B" stroke-width="7" stroke-linecap="round"/>'+
-      '<path d="M850 32L910 54L850 80Z" fill="#FF6B4F" stroke="#15153B" stroke-width="6" stroke-linejoin="round"/>'+
+      '<path d="M850 32L910 54L850 80Z" fill="#F2482B" stroke="#15153B" stroke-width="6" stroke-linejoin="round"/>'+
       dot(850,150,labels[2])+
-      sparkle(210,170,34,'#FFC53D')+sparkle(560,150,24,'#D6D0FF')+sparkle(120,350,20,'#FF6B4F')+sparkle(560,520,22,'#BDEFDD')+
+      sparkle(210,170,34,'#FFC53D')+sparkle(560,150,24,'#D6D0FF')+sparkle(120,350,20,'#F2482B')+sparkle(560,520,22,'#BDEFDD')+
       '</svg>';
   }
   function artEnvelope(){
     return '<svg viewBox="0 -65 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A sealed envelope with a letter and sparkles">'+
       '<rect x="270" y="50" width="380" height="190" rx="18" fill="#fff" stroke="#15153B" stroke-width="7"/>'+
       '<path d="M320 100h280M320 140h280M320 180h190" stroke="#15153B" stroke-width="7" stroke-linecap="round" opacity=".35"/>'+
-      '<rect x="160" y="140" width="600" height="270" rx="24" fill="#FF6B4F" stroke="#15153B" stroke-width="7"/>'+
-      '<path d="M170 156L460 340L750 156" fill="#FF907A" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
+      '<rect x="160" y="140" width="600" height="270" rx="24" fill="#F2482B" stroke="#15153B" stroke-width="7"/>'+
+      '<path d="M170 156L460 340L750 156" fill="#F2482B" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
       '<circle cx="460" cy="320" r="44" fill="#FFC53D" stroke="#15153B" stroke-width="7"/>'+
       '<path d="M460 296l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#fff" stroke="#15153B" stroke-width="4" stroke-linejoin="round"/>'+
-      sparkle(90,80,38,'#FFC53D')+sparkle(840,90,30,'#D6D0FF')+sparkle(850,350,34,'#BDEFDD')+sparkle(70,340,24,'#FFC53D')+sparkle(700,40,18,'#FF6B4F')+
+      sparkle(90,80,38,'#FFC53D')+sparkle(840,90,30,'#D6D0FF')+sparkle(850,350,34,'#BDEFDD')+sparkle(70,340,24,'#FFC53D')+sparkle(700,40,18,'#F2482B')+
       '</svg>';
   }
   function artInvite(){
-    var conf = [[110,90,'#FF6B4F'],[820,70,'#FFC53D'],[780,360,'#D6D0FF'],[120,330,'#FFC53D'],[860,230,'#FF6B4F'],[60,200,'#D6D0FF'],[700,60,'#BDEFDD']];
+    var conf = [[110,90,'#F2482B'],[820,70,'#FFC53D'],[780,360,'#D6D0FF'],[120,330,'#FFC53D'],[860,230,'#F2482B'],[60,200,'#D6D0FF'],[700,60,'#BDEFDD']];
     var c = conf.map(function(p,i){ return i%2 ? '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="'+p[2]+'" stroke="#15153B" stroke-width="4"/>' : '<rect x="'+p[0]+'" y="'+p[1]+'" width="30" height="16" rx="4" fill="'+p[2]+'" stroke="#15153B" stroke-width="4" transform="rotate('+(i*35)+' '+p[0]+' '+p[1]+')"/>'; }).join('');
     return '<svg viewBox="0 -65 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A party invitation with an RSVP button and confetti">'+c+
       '<g transform="rotate(-5 460 220)">'+
@@ -214,17 +206,17 @@ body.card-only .wrap{max-width:none;padding:0}
       '<text x="460" y="120" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="26" letter-spacing="4" fill="#15153B">YOU\'RE</text>'+
       '<text x="460" y="190" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="68" fill="#15153B">INVITED</text>'+
       '<path d="M340 238h240M370 270h180" stroke="#15153B" stroke-width="7" stroke-linecap="round" opacity=".35"/>'+
-      '<rect x="360" y="316" width="200" height="60" rx="30" fill="#FF6B4F" stroke="#15153B" stroke-width="6"/>'+
+      '<rect x="360" y="316" width="200" height="60" rx="30" fill="#F2482B" stroke="#15153B" stroke-width="6"/>'+
       '<text x="460" y="347" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black,Arial Black,sans-serif" font-size="30" fill="#fff">RSVP</text>'+
       '</g>'+
-      '<circle cx="690" cy="330" r="46" fill="#0F9F8C" stroke="#15153B" stroke-width="7"/>'+
+      '<circle cx="690" cy="330" r="46" fill="#15153B" stroke="#15153B" stroke-width="7"/>'+
       '<path d="M668 332l17 18 30-36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'+
       '</svg>';
   }
   function artGift(){
     return '<svg viewBox="0 -65 920 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A wrapped gift with a price tag and a stack of coins">'+
-      '<rect x="250" y="190" width="360" height="230" rx="18" fill="#FF6B4F" stroke="#15153B" stroke-width="7"/>'+
-      '<rect x="225" y="130" width="410" height="80" rx="16" fill="#FF907A" stroke="#15153B" stroke-width="7"/>'+
+      '<rect x="250" y="190" width="360" height="230" rx="18" fill="#F2482B" stroke="#15153B" stroke-width="7"/>'+
+      '<rect x="225" y="130" width="410" height="80" rx="16" fill="#F2482B" stroke="#15153B" stroke-width="7"/>'+
       '<rect x="400" y="130" width="60" height="290" fill="#FFC53D" stroke="#15153B" stroke-width="7"/>'+
       '<path d="M430 130C380 60 300 70 330 120C345 140 400 132 430 130Z" fill="#FFC53D" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
       '<path d="M430 130C480 60 560 70 530 120C515 140 460 132 430 130Z" fill="#FFC53D" stroke="#15153B" stroke-width="7" stroke-linejoin="round"/>'+
@@ -235,7 +227,7 @@ body.card-only .wrap{max-width:none;padding:0}
       '<ellipse cx="140" cy="400" rx="70" ry="22" fill="#FFC53D" stroke="#15153B" stroke-width="6"/>'+
       '<ellipse cx="140" cy="372" rx="70" ry="22" fill="#FFC53D" stroke="#15153B" stroke-width="6"/>'+
       '<ellipse cx="140" cy="344" rx="70" ry="22" fill="#FFC53D" stroke="#15153B" stroke-width="6"/>'+
-      sparkle(110,120,34,'#D6D0FF')+sparkle(820,90,30,'#BDEFDD')+sparkle(830,420,26,'#FFC53D')+sparkle(700,40,18,'#FF6B4F')+
+      sparkle(110,120,34,'#D6D0FF')+sparkle(820,90,30,'#BDEFDD')+sparkle(830,420,26,'#FFC53D')+sparkle(700,40,18,'#F2482B')+
       '</svg>';
   }
   function artOverload(){
@@ -243,7 +235,7 @@ body.card-only .wrap{max-width:none;padding:0}
     function R(x,y,w,h,r,f){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+K+'" stroke-width="7"/>'; }
     function T(x,y,size,t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="'+size+'" fill="'+K+'">'+t+'</text>'; }
     /* person behind the desk */
-    o+='<path d="M165 420V350C165 290 205 262 270 262S375 290 375 350V420Z" fill="#0F9F8C" stroke="'+K+'" stroke-width="7"/>';
+    o+='<path d="M165 420V350C165 290 205 262 270 262S375 290 375 350V420Z" fill="#15153B" stroke="'+K+'" stroke-width="7"/>';
     o+='<circle cx="270" cy="190" r="68" fill="#FFD3C7" stroke="'+K+'" stroke-width="7"/>';
     o+='<path d="M202 186C198 112 342 104 340 188C310 150 268 176 202 186Z" fill="'+K+'"/>';
     o+='<circle cx="247" cy="201" r="7" fill="'+K+'"/><circle cx="297" cy="201" r="7" fill="'+K+'"/>';
@@ -256,7 +248,7 @@ body.card-only .wrap{max-width:none;padding:0}
     var fills=['#D6D0FF','#fff','#BDEFDD','#fff','#FFD3C7','#fff'];
     for(var i=0;i<6;i++){ o+=R(520+(i%2?18:-6),373-i*38,230,42,8,fills[i]); }
     /* the one more thing, landing on top */
-    o+='<g transform="rotate(-9 640 105)">'+R(530,62,230,86,10,'#FF6B4F')+T(645,100,26,'ONE MORE')+T(645,130,26,'SMALL THING')+'</g>';
+    o+='<g transform="rotate(-9 640 105)">'+R(530,62,230,86,10,'#F2482B')+T(645,100,26,'ONE MORE')+T(645,130,26,'SMALL THING')+'</g>';
     o+='<path d="M790 60l34-22M796 105h42M482 66l-34-20" stroke="'+K+'" stroke-width="7" stroke-linecap="round"/>';
     return '<svg viewBox="0 -5 920 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A worried person at a desk with a tall stack of work and one more small thing landing on top">'+o+'</svg>';
   }
@@ -271,7 +263,7 @@ body.card-only .wrap{max-width:none;padding:0}
       o+='<path d="M582 '+(y+35)+'l12 13 22-27" fill="none" stroke="'+K+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
     }
     /* key and folder */
-    o+='<path d="M50 290h70l20 26h80v130a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16Z" fill="#FF6B4F" stroke="'+K+'" stroke-width="8" stroke-linejoin="round"/>';
+    o+='<path d="M50 290h70l20 26h80v130a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16Z" fill="#F2482B" stroke="'+K+'" stroke-width="8" stroke-linejoin="round"/>';
     o+='<circle cx="780" cy="170" r="52" fill="#FFC53D" stroke="'+K+'" stroke-width="8"/><circle cx="780" cy="170" r="16" fill="#fff" stroke="'+K+'" stroke-width="6"/>';
     o+='<path d="M780 222v170M780 330h38M780 378h30" fill="none" stroke="'+K+'" stroke-width="16" stroke-linecap="round"/>';
     o+=sparkle(130,130,36,'#FFC53D')+sparkle(866,60,26,'#D6D0FF')+sparkle(860,440,30,'#BDEFDD');
@@ -294,11 +286,11 @@ body.card-only .wrap{max-width:none;padding:0}
     return t.replace(/([A-Za-z0-9]+-[A-Za-z0-9]+)/g,'<span style="white-space:nowrap">$1</span>');
   }
   function cardHtml(g){
-    return '<div class="card t-'+esc((g.cover||{}).theme||'lilac')+'"><div class="card-in" style="--ts:'+(g.titleSize||96)+'">'+
-      '<div class="c-top"><span class="c-pill">DIGICHOKHA GUIDE</span><span class="c-no">No. '+pad(g.number)+'</span></div>'+
+    var n = String(g.title).length, ts = n<=24 ? 170 : n<=34 ? 150 : n<=40 ? 136 : 116;
+    return '<div class="card"><div class="card-in" style="--ts:'+ts+'">'+
+      '<div class="c-top"><span>DigiChokha guide</span><span class="c-no">No. '+pad(g.number)+'</span></div>'+
       '<h2 class="c-title">'+titleHtml(g)+'</h2>'+
       '<p class="c-for">'+esc(g.forShort)+'</p>'+
-      '<div class="c-art">'+art(g.cover)+'</div>'+
       '<div class="c-foot"><span>Full guide · link in bio</span><span class="c-arrow">→</span></div>'+
     '</div></div>';
   }
@@ -315,15 +307,14 @@ body.card-only .wrap{max-width:none;padding:0}
                       : '<span class="btn '+cls+' is-off" title="Link not added yet">'+esc(label)+'</span>';
   }
   var ICONS = {
-    trail:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linecap="round"><path d="M5 33C14 33 12 20 22 22S30 14 34 7" stroke-dasharray="1 5"/><circle cx="22" cy="22" r="4" fill="#fff"/><circle cx="5" cy="33" r="2.5" fill="#15153B"/><path d="M34 7v-4l5 2z" fill="#FF6B4F"/></svg>',
-    envelope:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linejoin="round"><rect x="4" y="9" width="32" height="23" rx="4" fill="#FF6B4F"/><path d="M5 11l15 12 15-12" fill="#FF907A"/><circle cx="20" cy="24" r="4" fill="#FFC53D"/></svg>',
-    invite:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linejoin="round"><rect x="7" y="5" width="26" height="30" rx="4" fill="#fff"/><path d="M13 14h14M13 20h9" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#0F9F8C"/><path d="M25 28l2 2 3-4" stroke="#fff" stroke-linecap="round"/></svg>'
+    trail:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linecap="round"><path d="M5 33C14 33 12 20 22 22S30 14 34 7" stroke-dasharray="1 5"/><circle cx="22" cy="22" r="4" fill="#fff"/><circle cx="5" cy="33" r="2.5" fill="#15153B"/><path d="M34 7v-4l5 2z" fill="#F2482B"/></svg>',
+    envelope:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linejoin="round"><rect x="4" y="9" width="32" height="23" rx="4" fill="#F2482B"/><path d="M5 11l15 12 15-12" fill="#F2482B"/><circle cx="20" cy="24" r="4" fill="#FFC53D"/></svg>',
+    invite:'<svg viewBox="0 0 40 40" fill="none" stroke="#15153B" stroke-width="3" stroke-linejoin="round"><rect x="7" y="5" width="26" height="30" rx="4" fill="#fff"/><path d="M13 14h14M13 20h9" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#15153B"/><path d="M25 28l2 2 3-4" stroke="#fff" stroke-linecap="round"/></svg>'
   };
   function rowHtml(p){
-    var colors = {mango:'var(--mango)',peach:'var(--peach)',mint:'var(--mint)',lilac:'var(--lilac)'};
     var live = isUrl(p.url);
     var open = live ? '<a class="row" href="'+esc(p.url)+'" target="_blank" rel="noopener">' : '<div class="row">';
-    return open+'<span class="ico" style="background:'+(colors[p.color]||'#fff')+'">'+(ICONS[p.icon]||'')+'</span>'+
+    return open+'<span class="ico">'+(ICONS[p.icon]||'')+'</span>'+
       '<span class="txt"><span class="nm">'+esc(p.name)+'</span><br><span class="ln">'+esc(p.line)+'</span></span>'+
       (live ? '<span class="arrow" aria-hidden="true">→</span>' : '<span class="tag off">Link soon</span>')+(live?'</a>':'</div>');
   }
