@@ -5,6 +5,15 @@
   "bio": "Every product comes with a free, step-by-step guide. Nothing to sign up for.",
   "products": [
     {
+      "id": "resume-portfolio",
+      "name": "Resume to Portfolio Guide",
+      "line": "Turn your resume into an animated portfolio website",
+      "tag": "PDF guide",
+      "color": "lilac",
+      "icon": "gift",
+      "url": "https://digichokha.gumroad.com/l/portfolio"
+    },
+    {
       "id": "goal-trail",
       "name": "Goal Trail",
       "line": "Turn any goal into a weekly roadmap",
@@ -12,24 +21,6 @@
       "color": "mango",
       "icon": "trail",
       "url": "https://digichokha.gumroad.com/l/goaltrail"
-    },
-    {
-      "id": "santa-letter",
-      "name": "Santa Letter",
-      "line": "An interactive letter from Santa",
-      "tag": "Digital gift",
-      "color": "peach",
-      "icon": "envelope",
-      "url": "https://digichokha.gumroad.com/l/santa-letter"
-    },
-    {
-      "id": "christmas-invite",
-      "name": "Christmas Party Invite",
-      "line": "An invite people actually open and answer",
-      "tag": "Interactive",
-      "color": "mint",
-      "icon": "invite",
-      "url": ""
     }
   ],
   "socials": [
